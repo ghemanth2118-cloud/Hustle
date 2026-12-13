@@ -206,18 +206,18 @@ def _save_extracted_document(
         db.add(Edge(document_id=doc.id, from_concept_id=from_id, to_concept_id=to_id))
 
     seen_hashes: set[str] = set()
-    seen_texts: list[str] = []
     for item in extracted.concepts:
         concept = concept_by_name[item.name]
         q_out = questions_by_concept.get(item.name)
         if q_out is None:
             continue
+        concept_seen_texts: list[str] = []
         for q in q_out.questions:
             chash = question_content_hash(q.text, q.options[q.correct_idx])
-            if is_duplicate_question(q.text, chash, seen_hashes, seen_texts):
+            if is_duplicate_question(q.text, chash, seen_hashes, concept_seen_texts):
                 continue
             seen_hashes.add(chash)
-            seen_texts.append(q.text)
+            concept_seen_texts.append(q.text)
             db.add(
                 Question(
                     concept_id=concept.id,
@@ -278,17 +278,17 @@ def _save_rich_extracted_document(
         db.add(Edge(document_id=doc.id, from_concept_id=from_id, to_concept_id=to_id))
 
     seen_hashes: set[str] = set()
-    seen_texts: list[str] = []
     for item in concept_dicts:
         concept = concept_by_name[item["name"]]
+        concept_seen_texts: list[str] = []
         for q in questions_by_concept.get(item["name"], []):
             chash = q.get("content_hash") or question_content_hash(
                 q["text"], q["options"][int(q["correct_idx"])]
             )
-            if is_duplicate_question(q["text"], chash, seen_hashes, seen_texts):
+            if is_duplicate_question(q["text"], chash, seen_hashes, concept_seen_texts):
                 continue
             seen_hashes.add(chash)
-            seen_texts.append(q["text"])
+            concept_seen_texts.append(q["text"])
             db.add(
                 Question(
                     concept_id=concept.id,

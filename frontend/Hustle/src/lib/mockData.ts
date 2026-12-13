@@ -680,7 +680,7 @@ export function mockQuizAnswer(req: QuizAnswerRequest): QuizAnswerResponse | nul
     explanation: question.explanation,
     misconception: isCorrect
       ? null
-      : (question.misconceptions[req.chosen_idx] ??
+      : (question.misconceptions[req.chosen_idx ?? 0] ??
         'Review this concept and its prerequisites before retrying.'),
     mastery: {
       concept_id: node.id,

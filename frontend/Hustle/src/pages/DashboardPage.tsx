@@ -1,16 +1,20 @@
 import {
   AlertTriangle,
   ArrowRight,
+  Award,
   CheckCircle2,
   CircleDashed,
   CircleDot,
   FileText,
   Flame,
   ListChecks,
+  Target,
 } from 'lucide-react';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
+  Bar,
+  BarChart,
   CartesianGrid,
   Line,
   LineChart,
@@ -37,11 +41,15 @@ function formatShortDate(dateStr: string): string {
 
 export function DashboardPage() {
   const navigate = useNavigate();
+  const [selectedDocId, setSelectedDocId] = useState<number | undefined>(undefined);
 
   const fetchAll = useCallback(async () => {
-    const [dashRes, docsRes] = await Promise.all([fetchDashboard(), listDocuments()]);
+    const [dashRes, docsRes] = await Promise.all([
+      fetchDashboard(selectedDocId),
+      listDocuments(),
+    ]);
     return { dash: dashRes, docs: docsRes.documents };
-  }, []);
+  }, [selectedDocId]);
 
   const { data, loading, error, retry: loadAll } = useAsyncData(
     fetchAll,
@@ -58,8 +66,19 @@ export function DashboardPage() {
     percent: Math.round(point.average * 100),
   }));
 
+  const unitData = (dash?.unit_performance ?? []).map((u) => ({
+    name: u.unit_name.length > 16 ? `${u.unit_name.slice(0, 14)}..` : u.unit_name,
+    accuracy: Math.round(u.accuracy),
+    mastery: Math.round(u.mastery_avg * 100),
+  }));
+
+  const diffData = (dash?.difficulty_accuracy ?? []).map((d) => ({
+    name: d.difficulty.charAt(0).toUpperCase() + d.difficulty.slice(1),
+    accuracy: Math.round(d.accuracy),
+  }));
+
   return (
-    <AppShell docId={docs[0]?.id ?? 1}>
+    <AppShell docId={selectedDocId ?? docs[0]?.id ?? 1}>
       <div className="p-4 sm:p-8 max-w-6xl w-full mx-auto flex flex-col gap-6">
         <header className="flex items-center justify-between gap-4 flex-wrap">
           <div>
@@ -67,12 +86,31 @@ export function DashboardPage() {
               Dashboard
             </h1>
             <p className="text-[15px] leading-6 text-light-on-surface-muted dark:text-dark-on-surface-muted">
-              Track your readiness estimate, weak concepts, and daily reviews.
+              Track your readiness estimate, accuracy, unit mastery, and daily reviews.
             </p>
           </div>
-          <Button variant="primary" size="md" onClick={() => navigate('/upload')}>
-            Upload PDF
-          </Button>
+          <div className="flex items-center gap-2.5 flex-wrap">
+            {docs.length > 1 && (
+              <select
+                aria-label="Filter dashboard by chapter"
+                value={selectedDocId ?? ''}
+                onChange={(e) =>
+                  setSelectedDocId(e.target.value ? Number(e.target.value) : undefined)
+                }
+                className="h-10 px-3 rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-[13px] font-medium"
+              >
+                <option value="">All Chapters</option>
+                {docs.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.title}
+                  </option>
+                ))}
+              </select>
+            )}
+            <Button variant="primary" size="md" onClick={() => navigate('/upload')}>
+              Upload PDF
+            </Button>
+          </div>
         </header>
 
         {loading ? (
@@ -103,7 +141,7 @@ export function DashboardPage() {
                   label={`Readiness estimate ${dash.readiness.value}%`}
                 />
                 <div className="flex flex-col gap-1.5 min-w-0">
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center justify-center sm:justify-start gap-1.5">
                     <h2 className="font-headline text-[20px] leading-7 font-semibold">
                       Readiness {dash.readiness.label}
                     </h2>
@@ -115,11 +153,21 @@ export function DashboardPage() {
                   <p className="text-[13px] leading-[18px] text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">
                     Based on {testedCount} of {totalCount} concepts tested.
                   </p>
+                  <div className="flex items-center justify-center sm:justify-start gap-4 pt-1 text-[12px] tabular-nums">
+                    <span className="inline-flex items-center gap-1">
+                      <Target className="w-3.5 h-3.5 text-accent-indigo" aria-hidden="true" />
+                      Accuracy: <strong>{dash.accuracy ?? 0}%</strong> ({dash.total_attempts ?? 0} attempts)
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Award className="w-3.5 h-3.5 text-mastered" aria-hidden="true" />
+                      Completion: <strong>{dash.completion_percent ?? 0}%</strong>
+                    </span>
+                  </div>
                 </div>
               </Card>
 
               <div className="lg:col-span-7 grid grid-cols-2 gap-4">
-                <Card className="p-4 flex items-center justify-between">
+                <Card className="p-4 flex items-center justify-between gap-2">
                   <div>
                     <div className="text-[13px] text-light-on-surface-muted dark:text-dark-on-surface-muted">
                       Mastered
@@ -131,7 +179,7 @@ export function DashboardPage() {
                   <CheckCircle2 className="w-6 h-6 text-mastered shrink-0" aria-hidden="true" />
                 </Card>
 
-                <Card className="p-4 flex items-center justify-between">
+                <Card className="p-4 flex items-center justify-between gap-2">
                   <div>
                     <div className="text-[13px] text-light-on-surface-muted dark:text-dark-on-surface-muted">
                       Learning
@@ -143,7 +191,7 @@ export function DashboardPage() {
                   <CircleDot className="w-6 h-6 text-learning shrink-0" aria-hidden="true" />
                 </Card>
 
-                <Card className="p-4 flex items-center justify-between">
+                <Card className="p-4 flex items-center justify-between gap-2">
                   <div>
                     <div className="text-[13px] text-light-on-surface-muted dark:text-dark-on-surface-muted">
                       Weak
@@ -155,7 +203,7 @@ export function DashboardPage() {
                   <AlertTriangle className="w-6 h-6 text-weak shrink-0" aria-hidden="true" />
                 </Card>
 
-                <Card className="p-4 flex items-center justify-between">
+                <Card className="p-4 flex items-center justify-between gap-2">
                   <div>
                     <div className="text-[13px] text-light-on-surface-muted dark:text-dark-on-surface-muted">
                       Not tested
@@ -169,7 +217,7 @@ export function DashboardPage() {
               </div>
             </section>
 
-            {/* Streak + Today Revision + Chart + Activity */}
+            {/* Streak + Today Revision + Mastery Trend + Recent Activity */}
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               <div className="lg:col-span-4 flex flex-col gap-4">
                 <Card className="p-5 flex items-center gap-3.5">
@@ -285,6 +333,119 @@ export function DashboardPage() {
               </Card>
             </section>
 
+            {/* Real Unit-Wise & Difficulty-Wise Analytics Charts */}
+            <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+              <Card className="p-5 flex flex-col gap-3">
+                <h2 className="font-headline text-[18px] leading-6 font-semibold">
+                  Unit-wise Performance
+                </h2>
+                {unitData.length === 0 || (dash.total_attempts ?? 0) === 0 ? (
+                  <div className="h-44 flex items-center justify-center text-center text-[14px] text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                    Answer questions to see unit accuracy and mastery.
+                  </div>
+                ) : (
+                  <div className="w-full h-48 min-w-0">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={unitData} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#94A3B8" opacity={0.2} />
+                        <XAxis dataKey="name" tick={{ fontSize: 11 }} />
+                        <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} unit="%" />
+                        <RechartsTooltip />
+                        <Bar dataKey="mastery" name="Mastery %" fill="#7C5CFF" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="accuracy" name="Accuracy %" fill="#4CC9F0" radius={[4, 4, 0, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                )}
+              </Card>
+
+              <Card className="p-5 flex flex-col gap-3">
+                <h2 className="font-headline text-[18px] leading-6 font-semibold">
+                  Difficulty-wise Accuracy
+                </h2>
+                {diffData.length === 0 ? (
+                  <div className="h-44 flex items-center justify-center text-center text-[14px] text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                    No difficulty metrics recorded yet.
+                  </div>
+                ) : (
+                  <div className="w-full h-48 min-w-0">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={diffData} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#94A3B8" opacity={0.2} />
+                        <XAxis dataKey="name" tick={{ fontSize: 11 }} />
+                        <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} unit="%" />
+                        <RechartsTooltip formatter={(value) => [`${String(value)}%`, 'Accuracy']} />
+                        <Bar dataKey="accuracy" fill="#2ECC71" radius={[4, 4, 0, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                )}
+              </Card>
+            </section>
+
+            {/* Strongest, Weakest & Revision Due */}
+            <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Card className="p-5 flex flex-col gap-2.5">
+                <h2 className="font-headline text-[16px] font-semibold text-light-mastered dark:text-mastered">
+                  Strongest Concepts
+                </h2>
+                {(dash.strongest_concepts ?? []).length === 0 ? (
+                  <p className="text-[13px] text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                    No tested concepts yet.
+                  </p>
+                ) : (
+                  <ul className="flex flex-col gap-1.5 text-[13px]">
+                    {dash.strongest_concepts!.map((c) => (
+                      <li key={c.concept_id} className="flex items-center justify-between gap-2 tabular-nums">
+                        <span className="truncate">{c.name}</span>
+                        <strong>{Math.round(c.mastery * 100)}%</strong>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Card>
+
+              <Card className="p-5 flex flex-col gap-2.5">
+                <h2 className="font-headline text-[16px] font-semibold text-light-weak dark:text-weak">
+                  Weakest Concepts
+                </h2>
+                {(dash.weakest_concepts ?? []).length === 0 ? (
+                  <p className="text-[13px] text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                    No weak concepts detected.
+                  </p>
+                ) : (
+                  <ul className="flex flex-col gap-1.5 text-[13px]">
+                    {dash.weakest_concepts!.map((c) => (
+                      <li key={c.concept_id} className="flex items-center justify-between gap-2 tabular-nums">
+                        <span className="truncate">{c.name}</span>
+                        <strong>{Math.round(c.mastery * 100)}%</strong>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Card>
+
+              <Card className="p-5 flex flex-col gap-2.5">
+                <h2 className="font-headline text-[16px] font-semibold text-light-learning dark:text-learning">
+                  Needs Revision
+                </h2>
+                {(dash.revision_due ?? []).length === 0 ? (
+                  <p className="text-[13px] text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                    All tested concepts are on track.
+                  </p>
+                ) : (
+                  <ul className="flex flex-col gap-1.5 text-[13px]">
+                    {dash.revision_due!.slice(0, 5).map((c) => (
+                      <li key={c.concept_id} className="flex items-center justify-between gap-2 tabular-nums">
+                        <span className="truncate">{c.name}</span>
+                        <strong>{Math.round(c.mastery * 100)}%</strong>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Card>
+            </section>
+
             {/* Documents List */}
             <section className="flex flex-col gap-3">
               <h2 className="font-headline text-[20px] leading-7 font-semibold">Your Chapters</h2>
@@ -312,6 +473,7 @@ export function DashboardPage() {
                       </div>
                       <Link
                         to={targetRoute}
+                        onClick={(e) => e.stopPropagation()}
                         className="inline-flex items-center gap-1 text-[13px] font-medium text-light-on-primary-tint dark:text-dark-on-primary-tint hover:underline shrink-0"
                       >
                         <span>{doc.status === 'ready' ? 'Open Map' : 'Status'}</span>

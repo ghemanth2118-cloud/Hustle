@@ -73,7 +73,7 @@ class Settings(BaseSettings):
     OPENROUTER_API_KEY: str = ""
     OPENROUTER_MODEL: str = ""
     DATABASE_URL: str = "sqlite:///./hustle.db"
-    FRONTEND_ORIGIN: str = "http://localhost:5173"
+    FRONTEND_ORIGIN: str = "http://localhost:5173,https://hustle-gamma.vercel.app"
     RAG_EMBEDDING_MODEL: str = RAG_EMBEDDING_MODEL
     RAG_CHROMA_DIR: str = "./chroma_db"
     RAG_COLLECTION_NAME: str = RAG_COLLECTION_NAME

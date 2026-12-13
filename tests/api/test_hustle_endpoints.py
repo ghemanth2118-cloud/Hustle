@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import sessionmaker
 
-from backend.config import PDF_MAX_BYTES
+from backend.config import PDF_MAX_BYTES, Settings
 from backend.db import Concept, Document, Question, create_db_engine, init_db
 from backend.main import create_app
 
@@ -76,6 +76,13 @@ def test_cors_allows_5173_and_3000(api_client) -> None:
         )
         assert resp.status_code == 200
         assert resp.headers.get("access-control-allow-origin") == origin
+
+
+def test_production_frontend_is_in_default_cors_origins(monkeypatch) -> None:
+    """The deployed Vercel origin is allowed when no host override is set."""
+    monkeypatch.delenv("FRONTEND_ORIGIN", raising=False)
+    default_origins = Settings(_env_file=None).FRONTEND_ORIGIN.split(",")
+    assert "https://hustle-gamma.vercel.app" in default_origins
 
 
 def test_demo_load_documents_status_and_graph(api_client) -> None:

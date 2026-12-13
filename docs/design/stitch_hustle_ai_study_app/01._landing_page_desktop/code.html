@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hustle — See Why You&#39;re Stuck</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-indigo': '#7C5CFF',
+        'accent-cyan': '#4CC9F0',
+        'mastered': '#2ECC71',
+        'learning': '#F5B942',
+        'weak': '#FF5C5C',
+        'untested': '#6B7280',
+        'light-background': '#F7F8FB',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-alt': '#EEF0F6',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#E6E8F0',
+        'light-primary': '#7C5CFF',
+        'light-on-primary': '#0C0C0C',
+        'light-primary-hover': '#6A48F5',
+        'light-primary-tint': '#EDE9FE',
+        'light-on-primary-tint': '#4C1D95',
+        'light-mastered': '#1E8449',
+        'light-learning': '#9A6B00',
+        'light-weak': '#C62828',
+        'dark-background': '#0B0F1A',
+        'dark-surface': '#141A2A',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-alt': '#1B2236',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#232B3F',
+        'dark-primary': '#7C5CFF',
+        'dark-on-primary': '#0C0C0C',
+        'dark-primary-hover': '#6A48F5',
+        'dark-primary-tint': '#1F1A3D',
+        'dark-on-primary-tint': '#C4B5FD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 bg-light-background/90 dark:bg-dark-background/90 backdrop-blur-md border-b border-light-border dark:border-dark-border">
+    <div class="max-w-6xl mx-auto px-lg h-16 flex items-center justify-between gap-md">
+      <a href="#" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-indigo rounded-md">
+        <span class="w-8 h-8 rounded-md bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+          <i data-lucide="git-branch" class="w-4 h-4" aria-hidden="true"></i>
+        </span>
+        <span class="font-headline text-headline-sm" data-design-text-token="headline-sm">Hustle</span>
+      </a>
+
+      <nav aria-label="Primary" class="flex items-center gap-xl">
+        <a href="#product" class="text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Product</a>
+        <a href="#how-it-works" class="text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">How it works</a>
+        <a href="#pricing" class="text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Pricing</a>
+      </nav>
+
+      <div class="flex items-center gap-sm">
+        <button id="theme-toggle" type="button" aria-label="Toggle light or dark theme" class="w-10 h-10 rounded-full border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface inline-flex items-center justify-center transition-colors duration-state-change">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" aria-hidden="true"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" aria-hidden="true"></i>
+        </button>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="h-10 px-md rounded-md border border-accent-indigo text-light-on-primary-tint dark:text-dark-on-primary-tint bg-transparent hover:bg-light-primary-tint dark:hover:bg-dark-primary-tint transition-colors duration-state-change inline-flex items-center justify-center">
+          <span data-design-text-token="label-md">Log in</span>
+        </button>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="h-10 px-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover transition-colors duration-state-change inline-flex items-center justify-center">
+          <span data-design-text-token="label-md">Get Started</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section id="product" class="max-w-6xl mx-auto px-lg py-3xl grid grid-cols-12 gap-xl items-center">
+      <div class="col-span-6 flex flex-col gap-lg">
+        <h1 class="font-headline text-headline-lg text-balance" data-design-text-token="headline-lg">
+          Don&#39;t just see what you got wrong. See why.
+        </h1>
+        <p class="text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
+          Upload your chapter. Hustle maps what you actually understand and traces every mistake back to its root cause.
+        </p>
+        <div class="flex items-center gap-md pt-sm">
+          <button data-component-id="button-primary-lg" data-component-type="button" data-component-variant="primary" type="button" class="h-12 px-lg rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover transition-colors duration-state-change inline-flex items-center justify-center gap-sm font-medium">
+            <span data-design-text-token="body-medium">Start for Free</span>
+          </button>
+          <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="h-12 px-md rounded-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt transition-colors duration-state-change inline-flex items-center justify-center gap-sm">
+            <i data-lucide="play" class="w-4 h-4 text-accent-cyan" aria-hidden="true"></i>
+            <span data-design-text-token="body-medium">Watch Demo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Side Visual: Knowledge Graph Preview -->
+      <div class="col-span-6">
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl shadow-lg flex flex-col gap-lg">
+          <div class="flex items-center justify-between">
+            <span class="text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Kinematics — Prerequisite Trace</span>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface dark:bg-weak/15 border border-weak/60 text-light-weak dark:text-weak text-label-md">
+              <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-weak" aria-hidden="true"></i>
+              <span>Root cause found</span>
+            </span>
+          </div>
+
+          <!-- Graph Preview Diagram -->
+          <div class="relative bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-md p-lg">
+            <div class="grid grid-cols-3 gap-md items-center">
+              <!-- Node 1: Mastered -->
+              <div class="bg-light-surface dark:bg-dark-surface border border-mastered/50 rounded-md p-sm flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="text-label-sm text-light-mastered dark:text-mastered">88%</span>
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-mastered" aria-hidden="true"></i>
+                </div>
+                <span class="text-label-md">Trigonometry</span>
+              </div>
+
+              <!-- Node 2: Red (Root Cause) -->
+              <div class="bg-light-surface dark:bg-dark-surface border-2 border-weak rounded-md p-sm flex flex-col gap-xs shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-label-sm text-light-weak dark:text-weak tabular-nums">32%</span>
+                  <i data-lucide="alert-triangle" class="w-4 h-4 text-weak" aria-hidden="true"></i>
+                </div>
+                <span class="text-label-md">Vectors</span>
+              </div>
+
+              <!-- Node 3: Red (Symptom) -->
+              <div class="bg-light-surface dark:bg-dark-surface border border-weak/70 rounded-md p-sm flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="text-label-sm text-light-weak dark:text-weak tabular-nums">41%</span>
+                  <i data-lucide="alert-triangle" class="w-4 h-4 text-weak" aria-hidden="true"></i>
+                </div>
+                <span class="text-label-md">Projectile Motion</span>
+              </div>
+            </div>
+
+            <!-- Connector Arrows Row -->
+            <div class="flex items-center justify-center gap-sm mt-md pt-md border-t border-light-border dark:border-dark-border text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+              <span class="text-light-weak dark:text-weak font-medium">Vectors</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-weak" aria-hidden="true"></i>
+              <span class="text-light-weak dark:text-weak font-medium">Projectile Motion</span>
+              <span class="ml-auto text-light-on-surface-muted dark:text-accent-cyan">Fix Vectors first</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Problem -->
+    <section class="max-w-6xl mx-auto px-lg py-2xl border-t border-light-border dark:border-dark-border">
+      <div class="grid grid-cols-3 gap-lg items-stretch">
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col gap-sm h-full">
+          <div class="w-10 h-10 rounded-md bg-weak/15 text-light-weak dark:text-weak flex items-center justify-center">
+            <i data-lucide="clock" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <h2 class="font-headline text-headline-sm" data-design-text-token="headline-sm">You study for hours but still fail the test</h2>
+          <p class="text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Repeating practice problems on a shaky foundation only reinforces frustration.</p>
+        </article>
+
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col gap-sm h-full">
+          <div class="w-10 h-10 rounded-md bg-learning/15 text-learning flex items-center justify-center">
+            <i data-lucide="help-circle" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <h2 class="font-headline text-headline-sm" data-design-text-token="headline-sm">You don&#39;t know WHICH concept is actually the problem</h2>
+          <p class="text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">A wrong answer in chapter 5 often comes from a gap back in chapter 2.</p>
+        </article>
+
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col gap-sm h-full">
+          <div class="w-10 h-10 rounded-md bg-accent-cyan/15 text-accent-cyan flex items-center justify-center">
+            <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <h2 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Generic tools explain answers, not root causes</h2>
+          <p class="text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Seeing the solution steps doesn&#39;t tell you which prerequisite you missed.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: How it works -->
+    <section id="how-it-works" class="max-w-6xl mx-auto px-lg py-2xl border-t border-light-border dark:border-dark-border">
+      <h2 class="font-headline text-headline-md mb-xl" data-design-text-token="headline-md">How it works</h2>
+      <div class="grid grid-cols-3 gap-lg items-stretch">
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col gap-sm h-full">
+          <div class="flex items-center gap-sm text-light-on-primary-tint dark:text-dark-on-primary-tint">
+            <i data-lucide="upload-cloud" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-headline text-headline-sm">1. Upload your material</span>
+          </div>
+          <p class="text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Drop in any text-based chapter PDF up to 20 MB.</p>
+        </div>
+
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col gap-sm h-full">
+          <div class="flex items-center gap-sm text-light-on-surface-muted dark:text-accent-cyan">
+            <i data-lucide="network" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-headline text-headline-sm">2. Hustle builds your knowledge map</span>
+          </div>
+          <p class="text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Concepts and their prerequisite dependencies are extracted automatically.</p>
+        </div>
+
+        <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col gap-sm h-full">
+          <div class="flex items-center gap-sm text-light-mastered dark:text-mastered">
+            <i data-lucide="stethoscope" class="w-5 h-5" aria-hidden="true"></i>
+            <span class="font-headline text-headline-sm">3. Get diagnosed, not just graded</span>
+          </div>
+          <p class="text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Every wrong quiz answer traces straight back to the missing foundation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Killer Feature Showcase -->
+    <section class="max-w-6xl mx-auto px-lg py-2xl border-t border-light-border dark:border-dark-border">
+      <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Root-cause tracing in action</h2>
+            <p class="text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Follow the dependency chain from symptom to foundation.</p>
+          </div>
+          <div class="bg-light-primary-tint dark:bg-dark-primary-tint border border-accent-indigo/40 rounded-md px-md py-sm max-w-md">
+            <p class="text-label-md text-light-on-primary-tint dark:text-dark-on-primary-tint">
+              Most tools stop at the wrong answer. Hustle finds what&#39;s missing underneath.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-md p-xl flex items-center justify-center gap-lg">
+          <div class="bg-light-surface dark:bg-dark-surface border-2 border-weak rounded-lg px-lg py-md flex items-center gap-sm">
+            <i data-lucide="alert-triangle" class="w-5 h-5 text-weak" aria-hidden="true"></i>
+            <div>
+              <div class="font-headline text-headline-sm">Vectors</div>
+              <div class="text-label-sm text-light-weak dark:text-weak tabular-nums">32% — Root Cause</div>
+            </div>
+          </div>
+
+          <i data-lucide="arrow-right" class="w-6 h-6 text-light-on-surface-muted dark:text-dark-on-surface-muted shrink-0" aria-hidden="true"></i>
+
+          <div class="bg-light-surface dark:bg-dark-surface border border-learning/70 rounded-lg px-lg py-md flex items-center gap-sm">
+            <i data-lucide="circle-dot" class="w-5 h-5 text-learning" aria-hidden="true"></i>
+            <div>
+              <div class="font-headline text-headline-sm">Vector Components</div>
+              <div class="text-label-sm text-light-learning dark:text-learning tabular-nums">54% — Learning</div>
+            </div>
+          </div>
+
+          <i data-lucide="arrow-right" class="w-6 h-6 text-light-on-surface-muted dark:text-dark-on-surface-muted shrink-0" aria-hidden="true"></i>
+
+          <div class="bg-light-surface dark:bg-dark-surface border border-weak/70 rounded-lg px-lg py-md flex items-center gap-sm">
+            <i data-lucide="alert-triangle" class="w-5 h-5 text-weak" aria-hidden="true"></i>
+            <div>
+              <div class="font-headline text-headline-sm">Projectile Motion</div>
+              <div class="text-label-sm text-light-weak dark:text-weak tabular-nums">41% — Missed Question</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Final CTA Band -->
+    <section class="max-w-6xl mx-auto px-lg py-2xl">
+      <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-2xl flex items-center justify-between gap-lg">
+        <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Stop guessing what you don&#39;t know.</h2>
+        <button data-component-id="button-primary-lg" data-component-type="button" data-component-variant="primary" type="button" class="h-12 px-lg rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover transition-colors duration-state-change inline-flex items-center justify-center shrink-0 font-medium">
+          <span data-design-text-token="body-medium">Start for Free</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-light-border dark:border-dark-border py-xl">
+    <div class="max-w-6xl mx-auto px-lg flex items-center justify-between gap-md text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+      <div class="flex items-center gap-sm">
+        <i data-lucide="git-branch" class="w-4 h-4 text-light-on-primary-tint" aria-hidden="true"></i>
+        <span class="font-headline text-light-on-surface dark:text-dark-on-surface">Hustle</span>
+      </div>
+      <div class="flex items-center gap-lg">
+        <a href="#about" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">About</a>
+        <a href="#privacy" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Privacy</a>
+        <a href="#terms" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Terms</a>
+        <a href="#contact" class="hover:text-light-on-surface dark:hover:text-dark-on-surface">Contact</a>
+      </div>
+      <span>© 2026 Hustle Learning Inc.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+  </script>
+
+
+</body></html>

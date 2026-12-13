@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hustle — Component Sheet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-indigo': '#7C5CFF',
+        'accent-cyan': '#4CC9F0',
+        'mastered': '#2ECC71',
+        'learning': '#F5B942',
+        'weak': '#FF5C5C',
+        'untested': '#6B7280',
+        'light-background': '#F7F8FB',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-alt': '#EEF0F6',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#E6E8F0',
+        'light-primary': '#7C5CFF',
+        'light-on-primary': '#0C0C0C',
+        'light-primary-hover': '#6A48F5',
+        'light-primary-tint': '#EDE9FE',
+        'light-on-primary-tint': '#4C1D95',
+        'light-mastered': '#1E8449',
+        'light-learning': '#9A6B00',
+        'light-weak': '#C62828',
+        'dark-background': '#0B0F1A',
+        'dark-surface': '#141A2A',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-alt': '#1B2236',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#232B3F',
+        'dark-primary': '#7C5CFF',
+        'dark-on-primary': '#0C0C0C',
+        'dark-primary-hover': '#6A48F5',
+        'dark-primary-tint': '#1F1A3D',
+        'dark-on-primary-tint': '#C4B5FD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased p-xl">
+  <div class="max-w-5xl mx-auto flex flex-col gap-xl">
+    <header class="flex items-center justify-between border-b border-light-border dark:border-dark-border pb-md">
+      <div>
+        <h1 class="font-headline text-headline-md">Hustle Component Sheet</h1>
+        <p class="text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Core UI primitives, states, mastery badges, and progress indicators.</p>
+      </div>
+      <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-10 h-10 rounded-full border border-light-border dark:border-dark-border inline-flex items-center justify-center bg-light-surface dark:bg-dark-surface">
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block" aria-hidden="true"></i>
+        <i data-lucide="moon" class="w-4 h-4 block dark:hidden" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <!-- 1. Buttons -->
+    <section class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col gap-md">
+      <h2 class="font-headline text-headline-sm">Buttons &amp; States</h2>
+      <div class="flex flex-wrap items-center gap-sm">
+        <button type="button" class="h-10 px-md rounded-md bg-light-primary dark:bg-dark-primary text-white font-medium text-label-md">Primary</button>
+        <button type="button" class="h-10 px-md rounded-md bg-light-primary-hover text-white font-medium text-label-md">Hover</button>
+        <button type="button" class="h-10 px-md rounded-md bg-light-primary-hover scale-[0.98] text-white font-medium text-label-md">Pressed</button>
+        <button type="button" class="h-10 px-md rounded-md bg-light-primary text-white font-medium text-label-md ring-2 ring-accent-indigo ring-offset-2 ring-offset-light-surface dark:ring-offset-dark-surface">Focus</button>
+        <button type="button" disabled class="h-10 px-md rounded-md bg-light-primary text-white font-medium text-label-md opacity-40 cursor-not-allowed">Disabled</button>
+        <button type="button" disabled class="h-10 px-md rounded-md bg-light-primary text-white font-medium text-label-md inline-flex items-center gap-xs opacity-90 cursor-wait">
+          <i data-lucide="loader-2" class="w-4 h-4 animate-spin" aria-hidden="true"></i><span>Loading</span>
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center gap-sm">
+        <button type="button" class="h-10 px-md rounded-md border border-accent-indigo text-light-on-primary-tint dark:text-dark-on-primary-tint font-medium text-label-md">Secondary</button>
+        <button type="button" class="h-10 px-md rounded-md text-light-on-primary-tint dark:text-dark-on-primary-tint hover:bg-light-primary-tint dark:hover:bg-dark-primary-tint font-medium text-label-md inline-flex items-center gap-xs"><i data-lucide="play" class="w-4 h-4" aria-hidden="true"></i><span>Ghost</span></button>
+        <button type="button" class="h-10 px-md rounded-md border border-weak text-light-weak dark:text-weak font-medium text-label-md">Destructive</button>
+        <button type="button" aria-label="Zoom in" class="w-10 h-10 rounded-full border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background inline-flex items-center justify-center"><i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i></button>
+      </div>
+    </section>
+
+    <!-- 2. Mastery Badges & Progress Ring -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+      <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-headline-sm">Mastery Badges</h2>
+        <div class="flex flex-wrap gap-sm">
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-mastered/15 text-light-mastered dark:text-mastered text-label-md font-medium"><i data-lucide="check-circle-2" class="w-4 h-4 text-mastered" aria-hidden="true"></i>Mastered</span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-learning/15 text-light-learning dark:text-learning text-label-md font-medium"><i data-lucide="circle-dot" class="w-4 h-4 text-learning" aria-hidden="true"></i>Learning</span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-weak/15 text-light-weak dark:text-weak text-label-md font-medium"><i data-lucide="alert-triangle" class="w-4 h-4 text-weak" aria-hidden="true"></i>Weak</span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-untested/15 text-light-on-surface-muted dark:text-dark-on-surface-muted text-label-md font-medium"><i data-lucide="circle-dashed" class="w-4 h-4 text-untested" aria-hidden="true"></i>Not tested</span>
+        </div>
+      </div>
+
+      <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg flex items-center gap-lg">
+        <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+          <svg class="w-24 h-24 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="10" class="text-light-surface-alt dark:text-dark-surface-alt"></circle>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#7C5CFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="137.2"></circle>
+          </svg>
+          <span class="absolute font-headline text-headline-sm tabular-nums">58%</span>
+        </div>
+        <div>
+          <h2 class="font-headline text-headline-sm">Progress Ring</h2>
+          <p class="text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Based on 10 of 14 concepts tested.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Cards & Inputs -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+      <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-headline-sm">Cards</h2>
+        <div class="bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-lg p-md">
+          <div class="font-medium text-label-md">Default Card</div>
+          <p class="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted mt-xs">Static container with 16px radius and 1px border.</p>
+        </div>
+        <button type="button" class="text-left bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border hover:border-accent-indigo rounded-lg p-md transition-colors">
+          <div class="font-medium text-label-md">Interactive Card</div>
+          <p class="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted mt-xs">Hover border highlight for clickable concepts.</p>
+        </button>
+      </div>
+
+      <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-headline-sm">Inputs</h2>
+        <label class="flex flex-col gap-xs">
+          <span class="text-label-sm">Default Input</span>
+          <input type="text" placeholder="e.g. Kinematics" class="h-10 px-md rounded-md bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border text-label-md">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="text-label-sm">Focus Input</span>
+          <input type="text" value="AP Physics 1" class="h-10 px-md rounded-md bg-light-background dark:bg-dark-background border border-accent-indigo ring-2 ring-accent-indigo/30 text-label-md">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="text-label-sm text-light-weak dark:text-weak">Error Input</span>
+          <input type="text" value="scan_only.pdf" class="h-10 px-md rounded-md bg-light-background dark:bg-dark-background border border-weak text-label-md">
+          <span class="text-label-sm text-light-weak dark:text-weak">No readable text found in PDF.</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 4. Tabs, Tooltip, Toast, Modal & Skeletons -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+      <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-headline-sm">Tabs, Tooltip &amp; Toasts</h2>
+        <div class="inline-flex self-start items-center gap-xs bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-full p-xs">
+          <span class="px-sm py-xs rounded-full text-label-sm bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint font-medium">Overview</span>
+          <span class="px-sm py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Loading</span>
+          <span class="px-sm py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Empty</span>
+        </div>
+        <div class="self-start px-sm py-xs rounded-md bg-dark-surface-alt text-dark-on-surface text-label-sm shadow-md">Tooltip: Weighted by prerequisite mastery</div>
+        <div class="flex flex-col gap-xs">
+          <div class="px-md py-sm rounded-md border border-mastered/50 bg-mastered/10 flex items-center gap-sm text-label-md text-light-mastered dark:text-mastered"><i data-lucide="check-circle-2" class="w-4 h-4 text-mastered" aria-hidden="true"></i><span>Progress saved to your map.</span></div>
+          <div class="px-md py-sm rounded-md border border-weak/50 bg-weak/10 flex items-center gap-sm text-label-md text-light-weak dark:text-weak"><i data-lucide="alert-triangle" class="w-4 h-4 text-weak" aria-hidden="true"></i><span>Could not sync latest quiz.</span></div>
+        </div>
+      </div>
+
+      <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-headline-sm">Modal &amp; Skeletons</h2>
+        <div class="bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md border border-light-border dark:border-dark-border rounded-lg p-md shadow-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between"><span class="font-headline text-label-md font-semibold">Reset Chapter Progress?</span><i data-lucide="x" class="w-4 h-4 text-light-on-surface-muted" aria-hidden="true"></i></div>
+          <p class="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">This clears your quiz history for Kinematics.</p>
+          <div class="flex justify-end gap-xs"><span class="px-sm py-xs text-label-sm text-light-on-surface-muted">Cancel</span><span class="px-sm py-xs rounded-md border border-weak text-light-weak dark:text-weak text-label-sm">Reset</span></div>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <div class="h-4 w-2/3 rounded bg-light-surface-alt dark:bg-dark-surface-alt animate-pulse"></div>
+          <div class="h-14 rounded-lg bg-light-surface-alt dark:bg-dark-surface-alt animate-pulse"></div>
+          <div class="h-12 w-40 rounded-lg border border-light-border dark:border-dark-border bg-light-surface-alt dark:bg-dark-surface-alt animate-pulse"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+    document.getElementById('theme-toggle').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+  </script>
+
+
+</body></html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyzing Chapter — Hustle</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-indigo': '#7C5CFF',
+        'accent-cyan': '#4CC9F0',
+        'mastered': '#2ECC71',
+        'learning': '#F5B942',
+        'weak': '#FF5C5C',
+        'untested': '#6B7280',
+        'light-background': '#F7F8FB',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-alt': '#EEF0F6',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#E6E8F0',
+        'light-primary': '#7C5CFF',
+        'light-on-primary': '#0C0C0C',
+        'light-primary-hover': '#6A48F5',
+        'light-primary-tint': '#EDE9FE',
+        'light-on-primary-tint': '#4C1D95',
+        'light-mastered': '#1E8449',
+        'light-learning': '#9A6B00',
+        'light-weak': '#C62828',
+        'dark-background': '#0B0F1A',
+        'dark-surface': '#141A2A',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-alt': '#1B2236',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#232B3F',
+        'dark-primary': '#7C5CFF',
+        'dark-on-primary': '#0C0C0C',
+        'dark-primary-hover': '#6A48F5',
+        'dark-primary-tint': '#1F1A3D',
+        'dark-on-primary-tint': '#C4B5FD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Left Sidebar -->
+  <aside class="w-60 shrink-0 min-h-[1024px] bg-light-surface dark:bg-dark-surface border-r border-light-border dark:border-dark-border flex flex-col justify-between p-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-xl">
+      <div class="flex items-center justify-between px-sm pt-xs">
+        <a href="#" class="flex items-center gap-sm">
+          <span class="w-8 h-8 rounded-md bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <i data-lucide="git-branch" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <span class="font-headline text-headline-sm">Hustle</span>
+        </a>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-8 h-8 rounded-full border border-light-border dark:border-dark-border text-light-on-surface-muted dark:text-dark-on-surface-muted inline-flex items-center justify-center">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" aria-hidden="true"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+        <a href="#" class="h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm"><i data-lucide="home" class="w-4 h-4" aria-hidden="true"></i><span class="text-label-md">Dashboard</span></a>
+        <a href="#" class="h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm"><i data-lucide="network" class="w-4 h-4" aria-hidden="true"></i><span class="text-label-md">Map</span></a>
+        <a href="#" class="h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm"><i data-lucide="list-checks" class="w-4 h-4" aria-hidden="true"></i><span class="text-label-md">Quiz</span></a>
+        <a href="#" class="h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm"><i data-lucide="alert-triangle" class="w-4 h-4" aria-hidden="true"></i><span class="text-label-md">Gaps</span></a>
+        <a href="#" class="h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm"><i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i><span class="text-label-md">Revision</span></a>
+      </nav>
+    </div>
+    <div class="p-sm rounded-md bg-light-surface-alt dark:bg-dark-surface-alt border border-light-border dark:border-dark-border flex items-center gap-sm">
+      <div class="w-8 h-8 rounded-full bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint flex items-center justify-center text-label-md font-medium">AS</div>
+      <div class="flex flex-col"><span class="text-label-md">Aarav Shah</span><span class="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">AP Physics 1</span></div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-xl flex flex-col items-center justify-center gap-lg">
+    <div class="flex items-center gap-xs bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-full p-xs">
+      <button type="button" onclick="setProcState(&#39;progress&#39;)" data-state-btn="progress" class="px-md py-xs rounded-full text-label-sm bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint">In Progress</button>
+      <button type="button" onclick="setProcState(&#39;error&#39;)" data-state-btn="error" class="px-md py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Error State</button>
+    </div>
+
+    <!-- In Progress Card -->
+    <section id="proc-progress" class="w-full max-w-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-2xl shadow-lg flex flex-col items-center gap-lg">
+      <div class="relative w-32 h-32 flex items-center justify-center">
+        <svg class="w-32 h-32 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="8" class="text-light-surface-alt dark:text-dark-surface-alt"></circle>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#7C5CFF" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="180"></circle>
+        </svg>
+        <span class="absolute font-headline text-headline-md tabular-nums">45%</span>
+      </div>
+
+      <p class="text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">This usually takes under a minute.</p>
+
+      <ol class="w-full flex flex-col gap-md pt-sm border-t border-light-border dark:border-dark-border">
+        <li class="flex items-center gap-sm text-body-medium">
+          <i data-lucide="check-circle-2" class="w-5 h-5 text-mastered shrink-0" aria-hidden="true"></i>
+          <span>Reading PDF</span>
+        </li>
+        <li class="flex items-center gap-sm text-body-medium text-light-on-primary-tint dark:text-dark-on-primary-tint">
+          <i data-lucide="loader-2" class="w-5 h-5 animate-spin shrink-0" aria-hidden="true"></i>
+          <span>Finding concepts</span>
+        </li>
+        <li class="flex items-center gap-sm text-body-md text-untested">
+          <span class="w-5 h-5 flex items-center justify-center shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-untested"></span></span>
+          <span>Mapping prerequisites</span>
+        </li>
+        <li class="flex items-center gap-sm text-body-md text-untested">
+          <span class="w-5 h-5 flex items-center justify-center shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-untested"></span></span>
+          <span>Preparing questions</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Error Card -->
+    <section id="proc-error" hidden class="w-full max-w-md bg-light-surface dark:bg-dark-surface border border-weak/50 rounded-lg p-2xl shadow-lg flex flex-col items-center text-center gap-lg">
+      <div class="w-12 h-12 rounded-full bg-weak/15 text-light-weak dark:text-weak flex items-center justify-center">
+        <i data-lucide="alert-triangle" class="w-6 h-6" aria-hidden="true"></i>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <h1 class="font-headline text-headline-sm">Analysis interrupted</h1>
+        <p class="text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Something went wrong while analyzing your PDF.</p>
+      </div>
+      <div class="w-full flex flex-col gap-sm">
+        <button type="button" onclick="setProcState(&#39;progress&#39;)" class="h-10 w-full rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-medium">Retry</button>
+        <button type="button" class="h-10 w-full rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt text-label-md">Upload a different file</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+    document.getElementById('theme-toggle').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+    function setProcState(state) {
+      document.getElementById('proc-progress').hidden = state !== 'progress';
+      document.getElementById('proc-error').hidden = state !== 'error';
+      document.querySelectorAll('[data-state-btn]').forEach(b => {
+        const active = b.getAttribute('data-state-btn') === state;
+        b.className = active
+          ? 'px-md py-xs rounded-full text-label-sm bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint'
+          : 'px-md py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted';
+      });
+    }
+  </script>
+
+
+</body></html>

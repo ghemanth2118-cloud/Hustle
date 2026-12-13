@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz &amp; Diagnosis — Hustle</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-indigo': '#7C5CFF',
+        'accent-cyan': '#4CC9F0',
+        'mastered': '#2ECC71',
+        'learning': '#F5B942',
+        'weak': '#FF5C5C',
+        'untested': '#6B7280',
+        'light-background': '#F7F8FB',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-alt': '#EEF0F6',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#E6E8F0',
+        'light-primary': '#7C5CFF',
+        'light-on-primary': '#0C0C0C',
+        'light-primary-hover': '#6A48F5',
+        'light-primary-tint': '#EDE9FE',
+        'light-on-primary-tint': '#4C1D95',
+        'light-mastered': '#1E8449',
+        'light-learning': '#9A6B00',
+        'light-weak': '#C62828',
+        'dark-background': '#0B0F1A',
+        'dark-surface': '#141A2A',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-alt': '#1B2236',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#232B3F',
+        'dark-primary': '#7C5CFF',
+        'dark-on-primary': '#0C0C0C',
+        'dark-primary-hover': '#6A48F5',
+        'dark-primary-tint': '#1F1A3D',
+        'dark-on-primary-tint': '#C4B5FD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Left Sidebar -->
+  <aside class="w-60 shrink-0 min-h-[1024px] bg-light-surface dark:bg-dark-surface border-r border-light-border dark:border-dark-border flex flex-col justify-between p-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-xl">
+      <div class="flex items-center justify-between px-sm pt-xs">
+        <a href="#" class="flex items-center gap-sm">
+          <span class="w-8 h-8 rounded-md bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <i data-lucide="git-branch" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <span class="font-headline text-headline-sm">Hustle</span>
+        </a>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-8 h-8 rounded-full border border-light-border dark:border-dark-border text-light-on-surface-muted dark:text-dark-on-surface-muted inline-flex items-center justify-center">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" aria-hidden="true"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+        <a href="#" class="h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm"><i data-lucide="home" class="w-4 h-4" aria-hidden="true"></i><span class="text-label-md">Dashboard</span></a>
+        <a href="#" class="h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm"><i data-lucide="network" class="w-4 h-4" aria-hidden="true"></i><span class="text-label-md">Map</span></a>
+        <a href="#" aria-current="page" class="relative h-10 px-md rounded-md bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint flex items-center gap-sm font-medium">
+          <span class="absolute left-0 top-1.5 bottom-1.5 w-1 bg-accent-indigo rounded-r-full"></span>
+          <i data-lucide="list-checks" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="text-label-md">Quiz</span>
+        </a>
+        <a href="#" class="h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm"><i data-lucide="alert-triangle" class="w-4 h-4" aria-hidden="true"></i><span class="text-label-md">Gaps</span></a>
+        <a href="#" class="h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm"><i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i><span class="text-label-md">Revision</span></a>
+      </nav>
+    </div>
+    <div class="p-sm rounded-md bg-light-surface-alt dark:bg-dark-surface-alt border border-light-border dark:border-dark-border flex items-center gap-sm">
+      <div class="w-8 h-8 rounded-full bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint flex items-center justify-center text-label-md font-medium">AS</div>
+      <div class="flex flex-col"><span class="text-label-md">Aarav Shah</span><span class="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">AP Physics 1</span></div>
+    </div>
+  </aside>
+
+  <!-- Main Quiz Area + Diagnosis Slide-Over -->
+  <div class="flex-1 flex min-w-0">
+    <main class="flex-1 p-xl flex flex-col items-center gap-lg">
+      <!-- State Switcher -->
+      <div class="flex items-center gap-xs bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-full p-xs">
+        <button type="button" onclick="setQuizView(&#39;diagnosed&#39;)" data-state-btn="diagnosed" class="px-md py-xs rounded-full text-label-sm bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint">Wrong + Diagnosis</button>
+        <button type="button" onclick="setQuizView(&#39;active&#39;)" data-state-btn="active" class="px-md py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Unanswered</button>
+        <button type="button" onclick="setQuizView(&#39;finished&#39;)" data-state-btn="finished" class="px-md py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Quiz Finished</button>
+      </div>
+
+      <!-- Active / Diagnosed Question View -->
+      <div id="quiz-question-view" class="w-full max-w-2xl flex flex-col gap-lg">
+        <!-- Top Progress & Concept Pill -->
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-md">
+            <span class="text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">Question 4 of 10</span>
+            <span class="px-sm py-xs rounded-full bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint text-label-sm">Projectile Motion</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-light-surface-alt dark:bg-dark-surface-alt overflow-hidden">
+            <div class="h-full w-[30%] bg-accent-indigo rounded-full"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <section class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl shadow-sm flex flex-col gap-lg">
+          <h1 class="font-headline text-headline-sm text-pretty" data-design-text-token="headline-sm">
+            A ball is thrown horizontally from a cliff. Which statement about its horizontal velocity is correct?
+          </h1>
+
+          <!-- 4 Option Cards (A-D) -->
+          <div id="options-list" class="flex flex-col gap-sm">
+            <button type="button" class="w-full text-left p-md rounded-md border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background flex items-center gap-md">
+              <span class="w-6 h-6 rounded-full border border-light-border dark:border-dark-border flex items-center justify-center text-label-sm shrink-0">A</span>
+              <span class="text-body-md">It increases steadily at 9.8 m/s² due to gravity.</span>
+            </button>
+
+            <button type="button" id="opt-b" class="w-full text-left p-md rounded-md border-2 border-weak bg-weak/10 flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <span class="w-6 h-6 rounded-full bg-weak text-dark-on-primary flex items-center justify-center text-label-sm font-medium shrink-0">B</span>
+                <span class="text-body-md">It decreases to zero before the ball hits the ground.</span>
+              </div>
+              <i data-lucide="x-circle" class="w-5 h-5 text-weak shrink-0" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" id="opt-c" class="w-full text-left p-md rounded-md border-2 border-mastered bg-mastered/10 flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <span class="w-6 h-6 rounded-full bg-mastered text-dark-on-primary flex items-center justify-center text-label-sm font-medium shrink-0">C</span>
+                <span class="text-body-md">It remains constant throughout the flight (ignoring air resistance).</span>
+              </div>
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-mastered shrink-0" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" class="w-full text-left p-md rounded-md border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background flex items-center gap-md">
+              <span class="w-6 h-6 rounded-full border border-light-border dark:border-dark-border flex items-center justify-center text-label-sm shrink-0">D</span>
+              <span class="text-body-md">It equals the vertical velocity at the midpoint of the fall.</span>
+            </button>
+          </div>
+
+          <div class="flex justify-end pt-sm">
+            <button id="quiz-submit-btn" type="button" class="h-10 px-lg rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover font-medium">
+              Next Question
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Quiz Finished Summary View -->
+      <section id="quiz-finished-view" hidden class="w-full max-w-xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl shadow-lg flex flex-col gap-lg">
+        <div class="flex items-center justify-between border-b border-light-border dark:border-dark-border pb-md">
+          <div>
+            <h2 class="font-headline text-headline-md tabular-nums">6 / 10 correct</h2>
+            <p class="text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">8 concepts tested in Kinematics</p>
+          </div>
+          <span class="px-md py-xs rounded-full bg-learning/15 text-light-learning dark:text-learning text-label-md">Diagnosis Ready</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-md">
+          <div class="bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-md p-md flex flex-col gap-sm">
+            <span class="text-label-md text-light-weak dark:text-weak flex items-center gap-xs"><i data-lucide="alert-triangle" class="w-4 h-4" aria-hidden="true"></i>Newly weak</span>
+            <ul class="flex flex-col gap-xs text-label-md">
+              <li>Vectors (32%)</li>
+              <li>Vector Components (38%)</li>
+            </ul>
+          </div>
+          <div class="bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-md p-md flex flex-col gap-sm">
+            <span class="text-label-md text-light-mastered dark:text-mastered flex items-center gap-xs"><i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>Improved</span>
+            <ul class="flex flex-col gap-xs text-label-md">
+              <li>Scalars (92%)</li>
+              <li>Trigonometry (88%)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-md pt-sm">
+          <button type="button" class="flex-1 h-10 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-medium">View Knowledge Map</button>
+          <button type="button" class="flex-1 h-10 rounded-md border border-accent-indigo text-light-on-primary-tint dark:text-dark-on-primary-tint font-medium">View Gaps</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Diagnosis Slide-Over Panel (~360px) -->
+    <aside id="diagnosis-panel" class="w-[360px] shrink-0 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md border-l border-light-border dark:border-dark-border p-lg flex flex-col justify-between gap-lg">
+      <div class="flex flex-col gap-md">
+        <header class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm">Let&#39;s find out why</h2>
+          <button type="button" onclick="document.getElementById(&#39;diagnosis-panel&#39;).hidden = true" aria-label="Close diagnosis" class="w-8 h-8 rounded-full hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt inline-flex items-center justify-center text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </header>
+
+        <span class="self-start px-sm py-xs rounded-full bg-weak/15 text-light-weak dark:text-weak text-label-sm">You chose B</span>
+
+        <!-- Misconception Box -->
+        <div class="bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-md p-md flex items-start gap-sm">
+          <i data-lucide="lightbulb" class="w-5 h-5 text-accent-cyan shrink-0 mt-xs" aria-hidden="true"></i>
+          <p class="text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            You may have confused horizontal and vertical motion. Gravity acts vertically, so horizontal velocity stays constant.
+          </p>
+        </div>
+
+        <!-- Root Cause Card -->
+        <div class="bg-weak/10 border border-weak/50 rounded-md p-md flex items-center justify-between">
+          <div>
+            <div class="text-label-sm text-light-weak dark:text-weak">Root cause</div>
+            <div class="font-headline text-headline-sm">Vectors</div>
+          </div>
+          <span class="px-sm py-xs rounded-full bg-weak text-dark-on-primary text-label-md tabular-nums font-medium">32%</span>
+        </div>
+
+        <!-- 3-Node Horizontal Path Diagram -->
+        <div class="bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-md p-md flex flex-col gap-xs">
+          <span class="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Prerequisite trace</span>
+          <div class="flex items-center justify-between gap-xs text-label-sm">
+            <span class="px-xs py-xs rounded border border-weak text-light-weak dark:text-weak font-medium text-center">Vectors</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-light-on-surface-muted dark:text-dark-on-surface-muted shrink-0" aria-hidden="true"></i>
+            <span class="px-xs py-xs rounded border border-light-border dark:border-dark-border text-center">Vector Components</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-light-on-surface-muted dark:text-dark-on-surface-muted shrink-0" aria-hidden="true"></i>
+            <span class="px-xs py-xs rounded border border-light-border dark:border-dark-border text-center">Projectile Motion</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-sm pt-md border-t border-light-border dark:border-dark-border">
+        <button type="button" class="flex-1 h-10 rounded-md border border-accent-indigo text-light-on-primary-tint dark:text-dark-on-primary-tint font-medium">Continue</button>
+        <button type="button" class="flex-1 h-10 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-medium">Review This Concept</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+    document.getElementById('theme-toggle').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+
+    function setQuizView(mode) {
+      const qView = document.getElementById('quiz-question-view');
+      const fView = document.getElementById('quiz-finished-view');
+      const dPanel = document.getElementById('diagnosis-panel');
+      const submitBtn = document.getElementById('quiz-submit-btn');
+
+      qView.hidden = mode === 'finished';
+      fView.hidden = mode !== 'finished';
+      dPanel.hidden = mode !== 'diagnosed';
+
+      if (mode === 'active') {
+        submitBtn.textContent = 'Submit Answer';
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-40', 'cursor-not-allowed');
+        document.getElementById('opt-b').className = 'w-full text-left p-md rounded-md border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background flex items-center gap-md';
+        document.getElementById('opt-c').className = 'w-full text-left p-md rounded-md border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background flex items-center gap-md';
+      } else if (mode === 'diagnosed') {
+        submitBtn.textContent = 'Next Question';
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+        document.getElementById('opt-b').className = 'w-full text-left p-md rounded-md border-2 border-weak bg-weak/10 flex items-center justify-between gap-md';
+        document.getElementById('opt-c').className = 'w-full text-left p-md rounded-md border-2 border-mastered bg-mastered/10 flex items-center justify-between gap-md';
+      }
+
+      document.querySelectorAll('[data-state-btn]').forEach(b => {
+        const active = b.getAttribute('data-state-btn') === mode;
+        b.className = active
+          ? 'px-md py-xs rounded-full text-label-sm bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint'
+          : 'px-md py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted';
+      });
+    }
+  </script>
+
+
+</body></html>

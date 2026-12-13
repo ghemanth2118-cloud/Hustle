@@ -1,0 +1,12 @@
+fastapi==0.168.0
+httpx==0.29.0
+networkx==3.7
+pydantic==2.14.4
+pydantic-settings==2.16.4
+pymupdf==1.28.2
+pytest==9.2.0
+sqlalchemy==2.0.59
+uvicorn==0.56.0
+chromadb==1.5.9
+python-multipart==0.0.34
+sentence-transformers==6.3.0

@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge Map — Hustle</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-indigo': '#7C5CFF',
+        'accent-cyan': '#4CC9F0',
+        'mastered': '#2ECC71',
+        'learning': '#F5B942',
+        'weak': '#FF5C5C',
+        'untested': '#6B7280',
+        'light-background': '#F7F8FB',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-alt': '#EEF0F6',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#E6E8F0',
+        'light-primary': '#7C5CFF',
+        'light-on-primary': '#0C0C0C',
+        'light-primary-hover': '#6A48F5',
+        'light-primary-tint': '#EDE9FE',
+        'light-on-primary-tint': '#4C1D95',
+        'light-mastered': '#1E8449',
+        'light-learning': '#9A6B00',
+        'light-weak': '#C62828',
+        'dark-background': '#0B0F1A',
+        'dark-surface': '#141A2A',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-alt': '#1B2236',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#232B3F',
+        'dark-primary': '#7C5CFF',
+        'dark-on-primary': '#0C0C0C',
+        'dark-primary-hover': '#6A48F5',
+        'dark-primary-tint': '#1F1A3D',
+        'dark-on-primary-tint': '#C4B5FD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Left Sidebar -->
+  <aside class="w-60 shrink-0 min-h-[1024px] bg-light-surface dark:bg-dark-surface border-r border-light-border dark:border-dark-border flex flex-col justify-between p-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-xl">
+      <div class="flex items-center justify-between px-sm pt-xs">
+        <a href="#" class="flex items-center gap-sm">
+          <span class="w-8 h-8 rounded-md bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <i data-lucide="git-branch" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <span class="font-headline text-headline-sm">Hustle</span>
+        </a>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-8 h-8 rounded-full border border-light-border dark:border-dark-border text-light-on-surface-muted dark:text-dark-on-surface-muted inline-flex items-center justify-center">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" aria-hidden="true"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+        <a href="#" class="h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm"><i data-lucide="home" class="w-4 h-4" aria-hidden="true"></i><span class="text-label-md">Dashboard</span></a>
+        <a href="#" aria-current="page" class="relative h-10 px-md rounded-md bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint flex items-center gap-sm font-medium">
+          <span class="absolute left-0 top-1.5 bottom-1.5 w-1 bg-accent-indigo rounded-r-full"></span>
+          <i data-lucide="network" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="text-label-md">Map</span>
+        </a>
+        <a href="#" class="h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm"><i data-lucide="list-checks" class="w-4 h-4" aria-hidden="true"></i><span class="text-label-md">Quiz</span></a>
+        <a href="#" class="h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm"><i data-lucide="alert-triangle" class="w-4 h-4" aria-hidden="true"></i><span class="text-label-md">Gaps</span></a>
+        <a href="#" class="h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm"><i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i><span class="text-label-md">Revision</span></a>
+      </nav>
+    </div>
+    <div class="p-sm rounded-md bg-light-surface-alt dark:bg-dark-surface-alt border border-light-border dark:border-dark-border flex items-center gap-sm">
+      <div class="w-8 h-8 rounded-full bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint flex items-center justify-center text-label-md font-medium">AS</div>
+      <div class="flex flex-col"><span class="text-label-md">Aarav Shah</span><span class="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">AP Physics 1</span></div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Bar -->
+    <header class="bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-lg flex-wrap">
+        <h1 class="font-headline text-headline-sm">Kinematics</h1>
+        <div class="flex items-center gap-sm flex-wrap">
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface dark:bg-mastered/15 border border-mastered/60 text-light-mastered dark:text-mastered text-label-sm"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-mastered" aria-hidden="true"></i><span>Mastered</span></span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface dark:bg-learning/15 border border-learning/60 text-light-learning dark:text-learning text-label-sm"><i data-lucide="circle-dot" class="w-3.5 h-3.5 text-learning" aria-hidden="true"></i><span>Learning</span></span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-weak/15 text-light-weak dark:text-weak text-label-sm"><i data-lucide="alert-triangle" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Weak</span></span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-untested/15 text-light-on-surface-muted dark:text-dark-on-surface-muted text-label-sm"><i data-lucide="circle-dashed" class="w-3.5 h-3.5 text-untested" aria-hidden="true"></i><span>Not tested</span></span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-sm">
+        <div class="flex items-center gap-xs bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-full p-xs">
+          <button type="button" onclick="setMapState(&#39;active&#39;)" data-state-btn="active" class="px-sm py-xs rounded-full text-label-sm bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint">Graph</button>
+          <button type="button" onclick="setMapState(&#39;loading&#39;)" data-state-btn="loading" class="px-sm py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Loading</button>
+          <button type="button" onclick="setMapState(&#39;empty&#39;)" data-state-btn="empty" class="px-sm py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Empty</button>
+          <button type="button" onclick="setMapState(&#39;error&#39;)" data-state-btn="error" class="px-sm py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Error</button>
+        </div>
+        <button type="button" class="h-10 px-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover font-medium inline-flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md">Start Quiz</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Active Graph Canvas + Right Side Panel -->
+    <main id="map-active" class="flex-1 relative flex overflow-hidden min-h-[680px]">
+      <!-- Interactive Graph Canvas -->
+      <div class="flex-1 relative bg-light-background dark:bg-dark-background overflow-auto p-xl">
+        <div class="relative w-[860px] h-[600px] mx-auto">
+          <!-- Curved Directional SVG Arrows -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 860 600" aria-hidden="true">
+            <defs>
+              <marker id="arrow-muted" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#6B7280"></path>
+              </marker>
+              <marker id="arrow-weak" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#FF5C5C"></path>
+              </marker>
+            </defs>
+            <!-- Row 1 -> Row 2 -->
+            <path d="M120,76 C120,120 120,130 120,165" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-muted)"></path>
+            <path d="M340,76 C340,120 320,130 320,165" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-muted)"></path>
+            <path d="M370,76 C450,120 510,130 530,165" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-muted)"></path>
+            <path d="M580,76 C650,120 710,130 730,165" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-muted)"></path>
+            <!-- Row 2 -> Row 3 (including weak root-cause path) -->
+            <path d="M120,236 C120,280 180,290 210,325" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-muted)"></path>
+            <path d="M320,236 C320,280 250,290 230,325" fill="none" stroke="#FF5C5C" stroke-width="2" marker-end="url(#arrow-weak)"></path>
+            <path d="M340,236 C380,280 430,290 450,325" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-muted)"></path>
+            <path d="M540,236 C540,280 620,290 650,325" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-muted)"></path>
+            <path d="M730,236 C730,280 680,290 665,325" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-muted)"></path>
+            <!-- Row 3 -> Row 4 -->
+            <path d="M220,396 C220,440 280,450 310,485" fill="none" stroke="#FF5C5C" stroke-width="2" marker-end="url(#arrow-weak)"></path>
+            <path d="M450,396 C450,440 360,450 340,485" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-muted)"></path>
+            <path d="M470,396 C520,440 560,450 580,485" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-muted)"></path>
+            <path d="M660,396 C660,440 610,450 595,485" fill="none" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrow-muted)"></path>
+          </svg>
+
+          <!-- 12 Concept Nodes -->
+          <!-- Row 1: Foundations -->
+          <button type="button" onclick="selectNode(&#39;Scalars&#39;, &#39;Quantities described solely by magnitude without direction.&#39;, &#39;92% — Mastered&#39;, &#39;mastered&#39;, [])" class="absolute left-8 top-4 w-[180px] bg-light-surface dark:bg-dark-surface border border-mastered/60 rounded-lg p-sm text-left hover:border-accent-indigo transition-colors duration-state-change shadow-sm">
+            <div class="flex items-center justify-between mb-xs"><span class="text-label-sm text-light-mastered dark:text-mastered tabular-nums">92%</span><i data-lucide="check-circle-2" class="w-4 h-4 text-mastered" aria-hidden="true"></i></div>
+            <div class="text-label-md font-medium">Scalars</div>
+          </button>
+
+          <button type="button" onclick="selectNode(&#39;Trigonometry&#39;, &#39;Sine, cosine, and tangent ratios for right triangles.&#39;, &#39;88% — Mastered&#39;, &#39;mastered&#39;, [])" class="absolute left-[248px] top-4 w-[180px] bg-light-surface dark:bg-dark-surface border border-mastered/60 rounded-lg p-sm text-left hover:border-accent-indigo transition-colors duration-state-change shadow-sm">
+            <div class="flex items-center justify-between mb-xs"><span class="text-label-sm text-light-mastered dark:text-mastered tabular-nums">88%</span><i data-lucide="check-circle-2" class="w-4 h-4 text-mastered" aria-hidden="true"></i></div>
+            <div class="text-label-md font-medium">Trigonometry</div>
+          </button>
+
+          <button type="button" onclick="selectNode(&#39;Coordinate Frames&#39;, &#39;Reference axes used to define position and sign conventions.&#39;, &#39;84% — Mastered&#39;, &#39;mastered&#39;, [])" class="absolute left-[488px] top-4 w-[180px] bg-light-surface dark:bg-dark-surface border border-mastered/60 rounded-lg p-sm text-left hover:border-accent-indigo transition-colors duration-state-change shadow-sm">
+            <div class="flex items-center justify-between mb-xs"><span class="text-label-sm text-light-mastered dark:text-mastered tabular-nums">84%</span><i data-lucide="check-circle-2" class="w-4 h-4 text-mastered" aria-hidden="true"></i></div>
+            <div class="text-label-md font-medium">Coordinate Frames</div>
+          </button>
+
+          <!-- Row 2 -->
+          <button type="button" onclick="selectNode(&#39;Displacement&#39;, &#39;Net change in position from start to finish with direction.&#39;, &#39;71% — Learning&#39;, &#39;learning&#39;, [&#39;Scalars&#39;])" class="absolute left-8 top-[168px] w-[180px] bg-light-surface dark:bg-dark-surface border border-learning/60 rounded-lg p-sm text-left hover:border-accent-indigo transition-colors duration-state-change shadow-sm">
+            <div class="flex items-center justify-between mb-xs"><span class="text-label-sm text-light-learning dark:text-learning tabular-nums">71%</span><i data-lucide="circle-dot" class="w-4 h-4 text-learning" aria-hidden="true"></i></div>
+            <div class="text-label-md font-medium">Displacement</div>
+          </button>
+
+          <button type="button" onclick="selectNode(&#39;Vectors&#39;, &#39;Quantities with both magnitude and direction, resolved along axes.&#39;, &#39;32% — Weak&#39;, &#39;weak&#39;, [&#39;Trigonometry&#39;])" class="absolute left-[232px] top-[168px] w-[180px] bg-light-surface dark:bg-dark-surface border-2 border-weak rounded-lg p-sm text-left shadow-md">
+            <div class="flex items-center justify-between mb-xs"><span class="text-label-sm text-light-weak dark:text-weak tabular-nums">32%</span><i data-lucide="alert-triangle" class="w-4 h-4 text-weak" aria-hidden="true"></i></div>
+            <div class="text-label-md font-medium">Vectors</div>
+          </button>
+
+          <button type="button" onclick="selectNode(&#39;Velocity&#39;, &#39;Rate of change of displacement over time.&#39;, &#39;68% — Learning&#39;, &#39;learning&#39;, [&#39;Coordinate Frames&#39;])" class="absolute left-[440px] top-[168px] w-[180px] bg-light-surface dark:bg-dark-surface border border-learning/60 rounded-lg p-sm text-left hover:border-accent-indigo transition-colors duration-state-change shadow-sm">
+            <div class="flex items-center justify-between mb-xs"><span class="text-label-sm text-light-learning dark:text-learning tabular-nums">68%</span><i data-lucide="circle-dot" class="w-4 h-4 text-learning" aria-hidden="true"></i></div>
+            <div class="text-label-md font-medium">Velocity</div>
+          </button>
+
+          <button type="button" onclick="selectNode(&#39;Acceleration&#39;, &#39;Rate of change of velocity per unit time.&#39;, &#39;60% — Learning&#39;, &#39;learning&#39;, [&#39;Coordinate Frames&#39;])" class="absolute left-[640px] top-[168px] w-[180px] bg-light-surface dark:bg-dark-surface border border-learning/60 rounded-lg p-sm text-left hover:border-accent-indigo transition-colors duration-state-change shadow-sm">
+            <div class="flex items-center justify-between mb-xs"><span class="text-label-sm text-light-learning dark:text-learning tabular-nums">60%</span><i data-lucide="circle-dot" class="w-4 h-4 text-learning" aria-hidden="true"></i></div>
+            <div class="text-label-md font-medium">Acceleration</div>
+          </button>
+
+          <!-- Row 3 -->
+          <button type="button" onclick="selectNode(&#39;Vector Components&#39;, &#39;Decomposing a vector into perpendicular horizontal and vertical parts.&#39;, &#39;38% — Weak&#39;, &#39;weak&#39;, [&#39;Vectors&#39;, &#39;Displacement&#39;])" class="absolute left-32 top-[328px] w-[180px] bg-light-surface dark:bg-dark-surface border border-weak/70 rounded-lg p-sm text-left hover:border-accent-indigo transition-colors duration-state-change shadow-sm">
+            <div class="flex items-center justify-between mb-xs"><span class="text-label-sm text-light-weak dark:text-weak tabular-nums">38%</span><i data-lucide="alert-triangle" class="w-4 h-4 text-weak" aria-hidden="true"></i></div>
+            <div class="text-label-md font-medium">Vector Components</div>
+          </button>
+
+          <button type="button" onclick="selectNode(&#39;Kinematic Equations&#39;, &#39;Constant-acceleration equations relating displacement, velocity, and time.&#39;, &#39;64% — Learning&#39;, &#39;learning&#39;, [&#39;Vectors&#39;, &#39;Velocity&#39;])" class="absolute left-[360px] top-[328px] w-[180px] bg-light-surface dark:bg-dark-surface border border-learning/60 rounded-lg p-sm text-left hover:border-accent-indigo transition-colors duration-state-change shadow-sm">
+            <div class="flex items-center justify-between mb-xs"><span class="text-label-sm text-light-learning dark:text-learning tabular-nums">64%</span><i data-lucide="circle-dot" class="w-4 h-4 text-learning" aria-hidden="true"></i></div>
+            <div class="text-label-md font-medium">Kinematic Equations</div>
+          </button>
+
+          <button type="button" onclick="selectNode(&#39;Free Fall&#39;, &#39;Vertical motion solely under gravitational acceleration.&#39;, &#39;Not tested&#39;, &#39;untested&#39;, [&#39;Velocity&#39;, &#39;Acceleration&#39;])" class="absolute left-[568px] top-[328px] w-[180px] bg-light-surface dark:bg-dark-surface border border-untested/50 rounded-lg p-sm text-left hover:border-accent-indigo transition-colors duration-state-change shadow-sm">
+            <div class="flex items-center justify-between mb-xs"><span class="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Not tested</span><i data-lucide="circle-dashed" class="w-4 h-4 text-untested" aria-hidden="true"></i></div>
+            <div class="text-label-md font-medium">Free Fall</div>
+          </button>
+
+          <!-- Row 4 -->
+          <button type="button" onclick="selectNode(&#39;Projectile Motion&#39;, &#39;Two-dimensional motion combining constant horizontal velocity and vertical gravity.&#39;, &#39;41% — Learning&#39;, &#39;learning&#39;, [&#39;Vector Components&#39;, &#39;Kinematic Equations&#39;])" class="absolute left-[232px] top-[488px] w-[190px] bg-light-surface dark:bg-dark-surface border border-learning/60 rounded-lg p-sm text-left hover:border-accent-indigo transition-colors duration-state-change shadow-sm">
+            <div class="flex items-center justify-between mb-xs"><span class="text-label-sm text-light-learning dark:text-learning tabular-nums">41%</span><i data-lucide="circle-dot" class="w-4 h-4 text-learning" aria-hidden="true"></i></div>
+            <div class="text-label-md font-medium">Projectile Motion</div>
+          </button>
+
+          <button type="button" onclick="selectNode(&#39;Relative Velocity&#39;, &#39;Velocity of an object measured from a moving reference frame.&#39;, &#39;Not tested&#39;, &#39;untested&#39;, [&#39;Kinematic Equations&#39;, &#39;Free Fall&#39;])" class="absolute left-[488px] top-[488px] w-[190px] bg-light-surface dark:bg-dark-surface border border-untested/50 rounded-lg p-sm text-left hover:border-accent-indigo transition-colors duration-state-change shadow-sm">
+            <div class="flex items-center justify-between mb-xs"><span class="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Not tested</span><i data-lucide="circle-dashed" class="w-4 h-4 text-untested" aria-hidden="true"></i></div>
+            <div class="text-label-md font-medium">Relative Velocity</div>
+          </button>
+        </div>
+
+        <!-- Bottom-Right Zoom Controls & Minimap -->
+        <div class="absolute bottom-lg right-lg flex items-end gap-sm">
+          <div class="w-28 h-20 rounded-md bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md border border-light-border dark:border-dark-border p-xs flex flex-col justify-between shadow-md">
+            <span class="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Minimap</span>
+            <div class="flex-1 bg-light-background dark:bg-dark-background rounded-sm relative overflow-hidden">
+              <span class="w-2 h-1.5 bg-mastered rounded-sm absolute top-1 left-2"></span>
+              <span class="w-2 h-1.5 bg-weak rounded-sm absolute top-4 left-6"></span>
+              <span class="w-2 h-1.5 bg-learning rounded-sm absolute top-4 left-12"></span>
+              <span class="w-2 h-1.5 bg-weak rounded-sm absolute bottom-2 left-8"></span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <button type="button" aria-label="Zoom in" class="w-10 h-10 rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border inline-flex items-center justify-center hover:border-accent-indigo"><i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i></button>
+            <button type="button" aria-label="Zoom out" class="w-10 h-10 rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border inline-flex items-center justify-center hover:border-accent-indigo"><i data-lucide="minus" class="w-4 h-4" aria-hidden="true"></i></button>
+            <button type="button" aria-label="Fit to screen" class="w-10 h-10 rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border inline-flex items-center justify-center hover:border-accent-indigo"><i data-lucide="maximize-2" class="w-4 h-4" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side Panel (~320px) -->
+      <aside id="node-panel" class="w-80 shrink-0 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-md border-l border-light-border dark:border-dark-border p-lg flex flex-col justify-between gap-lg">
+        <div class="flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-sm">
+            <h2 id="panel-title" class="font-headline text-headline-sm">Vectors</h2>
+            <button type="button" onclick="document.getElementById(&#39;node-panel&#39;).hidden = true" aria-label="Close panel" class="w-8 h-8 rounded-full hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt inline-flex items-center justify-center text-light-on-surface-muted dark:text-dark-on-surface-muted">
+              <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <span id="panel-badge" class="self-start inline-flex items-center gap-xs px-sm py-xs rounded-full bg-weak/15 text-light-weak dark:text-weak text-label-md tabular-nums">
+            <i data-lucide="alert-triangle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span>32% — Weak</span>
+          </span>
+
+          <p id="panel-desc" class="text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            Quantities with both magnitude and direction, resolved along perpendicular axes.
+          </p>
+
+          <div class="flex flex-col gap-xs pt-sm border-t border-light-border dark:border-dark-border">
+            <span class="text-label-md">Prerequisites</span>
+            <div id="panel-prereqs" class="flex flex-wrap gap-xs">
+              <button type="button" class="px-sm py-xs rounded-full bg-light-surface-alt dark:bg-dark-surface-alt border border-light-border dark:border-dark-border text-label-sm hover:border-accent-indigo">Trigonometry</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <button type="button" class="h-10 w-full rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover font-medium">Practice this Concept</button>
+          <button type="button" onclick="document.getElementById(&#39;node-panel&#39;).hidden = true" class="h-10 w-full rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt text-label-md">Close</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Loading Skeleton State -->
+    <main id="map-loading" hidden class="flex-1 p-2xl grid grid-cols-3 gap-lg items-center">
+      <div class="h-24 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border animate-pulse"></div>
+      <div class="h-24 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border animate-pulse"></div>
+      <div class="h-24 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border animate-pulse"></div>
+      <div class="h-24 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border animate-pulse"></div>
+      <div class="h-24 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border animate-pulse"></div>
+      <div class="h-24 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border animate-pulse"></div>
+    </main>
+
+    <!-- Empty State -->
+    <main id="map-empty" hidden class="flex-1 p-2xl flex flex-col items-center justify-center text-center gap-md">
+      <div class="w-12 h-12 rounded-full bg-light-surface-alt dark:bg-dark-surface-alt text-light-on-surface-muted dark:text-dark-on-surface-muted flex items-center justify-center">
+        <i data-lucide="network" class="w-6 h-6" aria-hidden="true"></i>
+      </div>
+      <p class="text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">No concepts yet — upload a document to get started</p>
+      <button type="button" class="h-10 px-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-medium">Upload Document</button>
+    </main>
+
+    <!-- Error State -->
+    <main id="map-error" hidden class="flex-1 p-2xl flex flex-col items-center justify-center text-center gap-md">
+      <div class="w-12 h-12 rounded-full bg-weak/15 text-light-weak dark:text-weak flex items-center justify-center">
+        <i data-lucide="alert-triangle" class="w-6 h-6" aria-hidden="true"></i>
+      </div>
+      <p class="text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Couldn&#39;t load the knowledge map</p>
+      <button type="button" onclick="setMapState(&#39;active&#39;)" class="h-10 px-md rounded-md border border-accent-indigo text-light-on-primary-tint dark:text-dark-on-primary-tint font-medium">Retry</button>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+    document.getElementById('theme-toggle').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+
+    function setMapState(state) {
+      document.getElementById('map-active').hidden = state !== 'active';
+      document.getElementById('map-loading').hidden = state !== 'loading';
+      document.getElementById('map-empty').hidden = state !== 'empty';
+      document.getElementById('map-error').hidden = state !== 'error';
+      document.querySelectorAll('[data-state-btn]').forEach(b => {
+        const active = b.getAttribute('data-state-btn') === state;
+        b.className = active
+          ? 'px-sm py-xs rounded-full text-label-sm bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint'
+          : 'px-sm py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted';
+      });
+    }
+
+    function selectNode(title, desc, badgeText, status, prereqs) {
+      const panel = document.getElementById('node-panel');
+      panel.hidden = false;
+      document.getElementById('panel-title').textContent = title;
+      document.getElementById('panel-desc').textContent = desc;
+      const badge = document.getElementById('panel-badge');
+      const colorMap = {
+        mastered: 'bg-mastered/15 text-light-mastered dark:text-mastered',
+        learning: 'bg-learning/15 text-light-learning dark:text-learning',
+        weak: 'bg-weak/15 text-light-weak dark:text-weak',
+        untested: 'bg-untested/15 text-light-on-surface-muted dark:text-untested'
+      };
+      badge.className = `self-start inline-flex items-center gap-xs px-sm py-xs rounded-full text-label-md tabular-nums ${colorMap[status]}`;
+      badge.querySelector('span').textContent = badgeText;
+      const prereqEl = document.getElementById('panel-prereqs');
+      prereqEl.innerHTML = prereqs.length
+        ? prereqs.map(p => `<button type="button" class="px-sm py-xs rounded-full bg-light-surface-alt dark:bg-dark-surface-alt border border-light-border dark:border-dark-border text-label-sm">${p}</button>`).join('')
+        : '<span class="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Foundational concept (no prerequisites)</span>';
+    }
+  </script>
+
+
+</body></html>

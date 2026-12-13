@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Chapter — Hustle</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-indigo': '#7C5CFF',
+        'accent-cyan': '#4CC9F0',
+        'mastered': '#2ECC71',
+        'learning': '#F5B942',
+        'weak': '#FF5C5C',
+        'untested': '#6B7280',
+        'light-background': '#F7F8FB',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-alt': '#EEF0F6',
+        'light-on-surface-muted': '#475569',
+        'light-border': '#E6E8F0',
+        'light-primary': '#7C5CFF',
+        'light-on-primary': '#0C0C0C',
+        'light-primary-hover': '#6A48F5',
+        'light-primary-tint': '#EDE9FE',
+        'light-on-primary-tint': '#4C1D95',
+        'light-mastered': '#1E8449',
+        'light-learning': '#9A6B00',
+        'light-weak': '#C62828',
+        'dark-background': '#0B0F1A',
+        'dark-surface': '#141A2A',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-alt': '#1B2236',
+        'dark-on-surface-muted': '#94A3B8',
+        'dark-border': '#232B3F',
+        'dark-primary': '#7C5CFF',
+        'dark-on-primary': '#0C0C0C',
+        'dark-primary-hover': '#6A48F5',
+        'dark-primary-tint': '#1F1A3D',
+        'dark-on-primary-tint': '#C4B5FD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Left Sidebar -->
+  <aside class="w-60 shrink-0 min-h-[1024px] bg-light-surface dark:bg-dark-surface border-r border-light-border dark:border-dark-border flex flex-col justify-between p-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-xl">
+      <div class="flex items-center justify-between px-sm pt-xs">
+        <a href="#" class="flex items-center gap-sm">
+          <span class="w-8 h-8 rounded-md bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <i data-lucide="git-branch" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <span class="font-headline text-headline-sm">Hustle</span>
+        </a>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="w-8 h-8 rounded-full border border-light-border dark:border-dark-border text-light-on-surface-muted dark:text-dark-on-surface-muted inline-flex items-center justify-center">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block" aria-hidden="true"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav aria-label="Main navigation" class="flex flex-col gap-xs">
+        <a href="#" class="relative h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm transition-colors duration-state-change">
+          <i data-lucide="home" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="text-label-md">Dashboard</span>
+        </a>
+        <a href="#" class="relative h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm transition-colors duration-state-change">
+          <i data-lucide="network" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="text-label-md">Map</span>
+        </a>
+        <a href="#" class="relative h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm transition-colors duration-state-change">
+          <i data-lucide="list-checks" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="text-label-md">Quiz</span>
+        </a>
+        <a href="#" class="relative h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm transition-colors duration-state-change">
+          <i data-lucide="alert-triangle" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="text-label-md">Gaps</span>
+        </a>
+        <a href="#" class="relative h-10 px-md rounded-md text-light-on-surface-muted dark:text-dark-on-surface-muted hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt flex items-center gap-sm transition-colors duration-state-change">
+          <i data-lucide="calendar" class="w-4 h-4" aria-hidden="true"></i>
+          <span class="text-label-md">Revision</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-sm rounded-md bg-light-surface-alt dark:bg-dark-surface-alt border border-light-border dark:border-dark-border flex items-center gap-sm">
+      <div class="w-8 h-8 rounded-full bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint flex items-center justify-center text-label-md font-medium">AS</div>
+      <div class="flex flex-col">
+        <span class="text-label-md">Aarav Shah</span>
+        <span class="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">AP Physics 1</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-xl flex flex-col items-center justify-center gap-lg">
+    <!-- Interactive State Switcher -->
+    <div class="flex items-center gap-xs bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-full p-xs">
+      <button type="button" onclick="setUploadState(&#39;default&#39;)" data-state-btn="default" class="px-md py-xs rounded-full text-label-sm bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint">Default</button>
+      <button type="button" onclick="setUploadState(&#39;selected&#39;)" data-state-btn="selected" class="px-md py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">File Selected</button>
+      <button type="button" onclick="setUploadState(&#39;uploading&#39;)" data-state-btn="uploading" class="px-md py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Uploading</button>
+      <button type="button" onclick="setUploadState(&#39;error-text&#39;)" data-state-btn="error-text" class="px-md py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Unreadable PDF</button>
+      <button type="button" onclick="setUploadState(&#39;error-size&#39;)" data-state-btn="error-size" class="px-md py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Too Large</button>
+    </div>
+
+    <!-- Centered Upload Card (max-w 600px) -->
+    <section class="w-full max-w-[600px] bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl shadow-lg flex flex-col gap-lg">
+      <header class="flex flex-col gap-xs">
+        <h1 class="font-headline text-headline-md" data-design-text-token="headline-md">Upload your chapter</h1>
+        <p class="text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-balance">
+          PDF only, up to 20 MB. We&#39;ll find the concepts and prerequisites for you.
+        </p>
+      </header>
+
+      <!-- Drop Zone -->
+      <div class="border-2 border-dashed border-light-border dark:border-dark-border hover:border-accent-indigo rounded-lg p-2xl bg-light-background dark:bg-dark-background flex flex-col items-center justify-center gap-md text-center transition-colors duration-state-change">
+        <div class="w-12 h-12 rounded-full bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint flex items-center justify-center">
+          <i data-lucide="upload-cloud" class="w-6 h-6" aria-hidden="true"></i>
+        </div>
+        <p class="text-body-medium">Drag and drop your PDF here</p>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="setUploadState(&#39;selected&#39;)" class="h-10 px-md rounded-md border border-accent-indigo text-light-on-primary-tint dark:text-dark-on-primary-tint bg-transparent hover:bg-light-primary-tint dark:hover:bg-dark-primary-tint transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Browse Files</span>
+        </button>
+      </div>
+
+      <!-- Uploading Progress State -->
+      <div id="state-uploading" hidden class="bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-md p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm min-w-0">
+            <i data-lucide="file-text" class="w-5 h-5 text-light-on-primary-tint shrink-0" aria-hidden="true"></i>
+            <span class="text-label-md truncate">Ch03_Kinematics_AP_Physics.pdf</span>
+          </div>
+          <span class="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums shrink-0">64%</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-light-surface-alt dark:bg-dark-surface-alt overflow-hidden">
+          <div class="h-full w-[64%] bg-accent-indigo rounded-full"></div>
+        </div>
+      </div>
+
+      <!-- Error State 1: Unreadable PDF -->
+      <div id="state-error-text" hidden role="alert" class="border border-weak bg-weak/10 rounded-md p-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm text-light-weak dark:text-weak">
+          <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+          <span class="text-label-md">This PDF has no readable text. Please upload a text-based PDF.</span>
+        </div>
+        <button type="button" onclick="setUploadState(&#39;default&#39;)" class="h-8 px-sm rounded-md border border-accent-indigo text-light-on-primary-tint dark:text-dark-on-primary-tint text-label-md shrink-0">Try Again</button>
+      </div>
+
+      <!-- Error State 2: File Too Large -->
+      <div id="state-error-size" hidden role="alert" class="border border-weak bg-weak/10 rounded-md p-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm text-light-weak dark:text-weak">
+          <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+          <span class="text-label-md">File is too large. Maximum size is 20 MB.</span>
+        </div>
+        <button type="button" onclick="setUploadState(&#39;default&#39;)" class="h-8 px-sm rounded-md border border-accent-indigo text-light-on-primary-tint dark:text-dark-on-primary-tint text-label-md shrink-0">Try Again</button>
+      </div>
+
+      <!-- Optional Subject Input -->
+      <label class="flex flex-col gap-xs">
+        <span class="text-label-md">Subject (optional)</span>
+        <input type="text" placeholder="e.g. Physics" class="h-11 px-md rounded-md bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border text-body-md placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:border-accent-indigo focus:ring-2 focus:ring-accent-indigo/30 focus:outline-none">
+      </label>
+
+      <!-- Selected File Card -->
+      <div id="state-selected" hidden class="bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-md p-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <div class="w-10 h-10 rounded-md bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint flex items-center justify-center">
+            <i data-lucide="file-text" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-label-md">Ch03_Kinematics_AP_Physics.pdf</span>
+            <span class="text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">4.8 MB</span>
+          </div>
+        </div>
+        <button type="button" onclick="setUploadState(&#39;default&#39;)" aria-label="Remove file" class="w-8 h-8 rounded-full hover:bg-light-surface-alt dark:hover:bg-dark-surface-alt text-light-on-surface-muted dark:text-dark-on-surface-muted inline-flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Ghost Demo Link -->
+      <div class="flex justify-center">
+        <button type="button" onclick="setUploadState(&#39;selected&#39;)" class="h-8 px-sm rounded-md text-light-on-primary-tint dark:text-dark-on-primary-tint hover:bg-light-primary-tint dark:hover:bg-dark-primary-tint text-label-md transition-colors duration-state-change">
+          Or load the demo chapter →
+        </button>
+      </div>
+
+      <!-- Primary CTA -->
+      <button id="analyze-btn" type="button" disabled class="h-12 w-full rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary opacity-40 cursor-not-allowed font-medium inline-flex items-center justify-center transition-colors duration-state-change">
+        <span data-design-text-token="body-medium">Analyze Chapter</span>
+      </button>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+    document.getElementById('theme-toggle').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+
+    function setUploadState(state) {
+      const selectedEl = document.getElementById('state-selected');
+      const uploadingEl = document.getElementById('state-uploading');
+      const errTextEl = document.getElementById('state-error-text');
+      const errSizeEl = document.getElementById('state-error-size');
+      const btn = document.getElementById('analyze-btn');
+
+      selectedEl.hidden = state !== 'selected';
+      uploadingEl.hidden = state !== 'uploading';
+      errTextEl.hidden = state !== 'error-text';
+      errSizeEl.hidden = state !== 'error-size';
+
+      if (state === 'selected') {
+        btn.disabled = false;
+        btn.classList.remove('opacity-40', 'cursor-not-allowed');
+        btn.classList.add('hover:bg-light-primary-hover', 'dark:hover:bg-dark-primary-hover');
+      } else {
+        btn.disabled = true;
+        btn.classList.add('opacity-40', 'cursor-not-allowed');
+        btn.classList.remove('hover:bg-light-primary-hover', 'dark:hover:bg-dark-primary-hover');
+      }
+
+      document.querySelectorAll('[data-state-btn]').forEach(b => {
+        const active = b.getAttribute('data-state-btn') === state;
+        b.className = active
+          ? 'px-md py-xs rounded-full text-label-sm bg-light-primary-tint dark:bg-dark-primary-tint text-light-on-primary-tint dark:text-dark-on-primary-tint'
+          : 'px-md py-xs rounded-full text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted';
+      });
+    }
+  </script>
+
+
+</body></html>

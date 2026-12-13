@@ -1,0 +1,110 @@
+{
+  "pdf_path": "backend/tests/eval/kinematics_chapter.pdf",
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "Why is net displacement zero when a runner finishes one full lap on a circular track?",
+      "expected_pages": [1],
+      "expected_status": "ok",
+      "note": "Page 1 defines displacement vs distance and gives the 400 m circular track lap example."
+    },
+    {
+      "id": "Q02",
+      "question": "How do you compute the horizontal and vertical components of a two-dimensional vector?",
+      "expected_pages": [2],
+      "expected_status": "ok",
+      "note": "Page 2 explains vector resolution into A_x = A cos(theta) and A_y = A sin(theta)."
+    },
+    {
+      "id": "Q03",
+      "question": "Why can the magnitude of average velocity never exceed average speed?",
+      "expected_pages": [3],
+      "expected_status": "ok",
+      "note": "Page 3 compares average speed (distance/time) with average velocity (displacement/time)."
+    },
+    {
+      "id": "Q04",
+      "question": "Can an object have constant speed while its velocity is changing?",
+      "expected_pages": [3],
+      "expected_status": "ok",
+      "note": "Page 3 gives the curved-road car example at steady 60 km/h with changing direction."
+    },
+    {
+      "id": "Q05",
+      "question": "Which kinematics equation relates final velocity, initial velocity, acceleration, and displacement without time?",
+      "expected_pages": [4],
+      "expected_status": "ok",
+      "note": "Page 4 lists the four constant-acceleration equations including v^2 = u^2 + 2as."
+    },
+    {
+      "id": "Q06",
+      "question": "What is the acceleration of a ball at the highest point when thrown straight up?",
+      "expected_pages": [5],
+      "expected_status": "ok",
+      "note": "Page 5 explicitly explains that v_y = 0 at the peak while acceleration remains -9.8 m/s^2 downward."
+    },
+    {
+      "id": "Q07",
+      "question": "In free fall near Earth, does a heavier object accelerate faster than a lighter one when air resistance is neglected?",
+      "expected_pages": [5],
+      "expected_status": "ok",
+      "note": "Page 5 states all objects fall with the same constant downward acceleration g = 9.8 m/s^2 regardless of mass."
+    },
+    {
+      "id": "Q08",
+      "question": "Why does horizontal velocity stay constant during ideal projectile motion?",
+      "expected_pages": [6],
+      "expected_status": "ok",
+      "note": "Page 6 explains independence of horizontal and vertical motion with a_x = 0."
+    },
+    {
+      "id": "Q09",
+      "question": "Which launch angle produces the maximum horizontal range on level ground?",
+      "expected_pages": [6],
+      "expected_status": "ok",
+      "note": "Page 6 states maximum horizontal range occurs at launch angle theta = 45 degrees."
+    },
+    {
+      "id": "Q10",
+      "question": "Why do vertical raindrops appear tilted toward a person walking forward?",
+      "expected_pages": [7],
+      "expected_status": "ok",
+      "note": "Page 7 covers 2D relative velocity using the river-crossing and rain-walker examples."
+    },
+    {
+      "id": "Q11",
+      "question": "What does the slope of a position-time graph represent?",
+      "expected_pages": [8],
+      "expected_status": "ok",
+      "note": "Page 8 explains that the tangent slope on an x-t graph equals instantaneous velocity."
+    },
+    {
+      "id": "Q12",
+      "question": "How do you find net displacement from a velocity-time graph?",
+      "expected_pages": [8],
+      "expected_status": "ok",
+      "note": "Page 8 states the signed area under the v-t curve between t1 and t2 equals net displacement."
+    },
+    {
+      "id": "Q13",
+      "question": "How is the efficiency of a Carnot heat engine calculated from reservoir temperatures?",
+      "expected_pages": [],
+      "expected_status": "insufficient_evidence",
+      "note": "Thermodynamics / Carnot engine is not present anywhere in the Kinematics PDF."
+    },
+    {
+      "id": "Q14",
+      "question": "What role does RNA polymerase play during DNA transcription in eukaryotic cells?",
+      "expected_pages": [],
+      "expected_status": "insufficient_evidence",
+      "note": "Molecular biology / DNA transcription is completely outside the Kinematics PDF."
+    },
+    {
+      "id": "Q15",
+      "question": "How does quantum tunneling allow alpha particles to escape an atomic nucleus?",
+      "expected_pages": [],
+      "expected_status": "insufficient_evidence",
+      "note": "Quantum mechanics / nuclear decay is not covered in the Kinematics PDF."
+    }
+  ]
+}

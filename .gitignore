@@ -1,0 +1,10 @@
+.env
+.pytest_cache
+chroma_db
+*.log
+node_modules
+__pycache__
+.venv
+*.db
+.next
+dist

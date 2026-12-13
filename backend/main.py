@@ -56,11 +56,16 @@ def create_app() -> FastAPI:
     """Create and configure the FastAPI application instance."""
     application = FastAPI(title="Hustle API", lifespan=_lifespan)
 
+    configured_origins = [
+        o.strip().rstrip("/")
+        for o in settings.FRONTEND_ORIGIN.split(",")
+        if o.strip()
+    ]
     allowed_origins = list(
         dict.fromkeys(
             origin
             for origin in (
-                settings.FRONTEND_ORIGIN.strip(),
+                *configured_origins,
                 "http://localhost:5173",
                 "http://localhost:3000",
                 "http://127.0.0.1:5173",

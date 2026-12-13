@@ -47,7 +47,7 @@ Hustle maps study PDFs into an interactive prerequisite knowledge graph, runs ad
 
 ## Deployment
 
-- **Render:** Create the backend from `render.yaml`. The blueprint uses a paid service plan and persistent disk for SQLite and Chroma data. Add `FRONTEND_ORIGIN`, and configure `GEMINI_API_KEY` / `GEMINI_MODEL` and optionally `OPENROUTER_API_KEY` / `OPENROUTER_MODEL` in Render's private environment settings. Gemini is tried first, then OpenRouter. Never put provider keys in frontend `VITE_` variables.
+- **Render:** Create the backend from `render.yaml`. The blueprint uses Render's free service tier; SQLite and Chroma data are stored on ephemeral disk and can be lost when the service restarts or redeploys. Add `FRONTEND_ORIGIN`, and configure `GEMINI_API_KEY` / `GEMINI_MODEL` and optionally `OPENROUTER_API_KEY` / `OPENROUTER_MODEL` in Render's private environment settings. Gemini is tried first, then OpenRouter. Never put provider keys in frontend `VITE_` variables.
 - **Vercel:** Set the project root to `frontend/Hustle`, build command to `npm run build`, and output directory to `dist`. Set `VITE_API_URL` to the Render service URL and `VITE_USE_MOCK=false`. Production builds fail if `VITE_API_URL` is missing instead of targeting a visitor's localhost.
 - After Vercel assigns the production domain, set Render's `FRONTEND_ORIGIN` to that exact origin and redeploy the backend.
 

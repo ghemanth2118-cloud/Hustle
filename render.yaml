@@ -3,18 +3,31 @@ services:
     name: hustle-backend
     runtime: python
     rootDir: backend
+    plan: starter
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
+    disk:
+      name: hustle-data
+      mountPath: /var/data
+      sizeGB: 1
     envVars:
       - key: DATABASE_URL
-        value: sqlite:///./hustle.db
+        value: sqlite:////var/data/hustle.db
       - key: FRONTEND_ORIGIN
         sync: false
       - key: RAG_EMBEDDING_MODEL
         value: all-MiniLM-L6-v2
       - key: RAG_CHROMA_DIR
-        value: ./chroma_db
+        value: /var/data/chroma_db
       - key: MIN_RELEVANCE_SCORE
         value: "0.25"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        sync: false
 

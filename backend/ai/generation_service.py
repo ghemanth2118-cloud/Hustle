@@ -8,7 +8,7 @@ from dataclasses import dataclass
 try:
     from backend.ai.cache import AICache, build_cache_key
     from backend.ai.llm_client import InvalidModelOutput, LLMChatRequest, LLMProvider
-    from backend.ai.ollama_provider import OllamaProvider
+    from backend.ai.provider_factory import configured_model_name, create_generation_provider
     from backend.ai.output_schemas import (
         ConceptExtractionOutput,
         GroundedAnswerOutput,
@@ -25,7 +25,7 @@ try:
 except ImportError:
     from ai.cache import AICache, build_cache_key
     from ai.llm_client import InvalidModelOutput, LLMChatRequest, LLMProvider
-    from ai.ollama_provider import OllamaProvider
+    from ai.provider_factory import configured_model_name, create_generation_provider
     from ai.output_schemas import (
         ConceptExtractionOutput,
         GroundedAnswerOutput,
@@ -56,7 +56,7 @@ class GroundedGenerationResult:
 
 
 class GenerationService:
-    """Orchestrates prompt loading, caching, Ollama calls, retries, and validation."""
+    """Orchestrates prompt loading, caching, provider calls, retries, and validation."""
 
     def __init__(
         self,
@@ -68,11 +68,11 @@ class GenerationService:
         temperature: float | None = None,
         max_retries: int | None = None,
     ) -> None:
-        self.provider: LLMProvider = provider or OllamaProvider()
+        self.provider: LLMProvider = provider or create_generation_provider()
         self.prompt_manager = prompt_manager or PromptManager()
         self.cache = cache or AICache()
         self.model_name = (
-            settings.OLLAMA_MODEL if model_name is None else model_name
+            configured_model_name() if model_name is None else model_name
         ).strip()
         self.temperature = (
             settings.OLLAMA_TEMPERATURE if temperature is None else float(temperature)

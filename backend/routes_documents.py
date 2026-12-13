@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 try:
     from backend.ai.generation_service import GenerationService
+    from backend.ai.llm_client import LLMError
     from backend.ai.output_schemas import ConceptExtractionOutput, QuestionGenerationOutput
     from backend.config import PDF_MAX_BYTES, WEAK_THRESHOLD
     from backend.db import Attempt, Concept, Document, Edge, Mastery, Question, ensure_mastery_rows, get_db, utc_now
@@ -25,7 +26,7 @@ try:
     from backend.pdf_fallback_extractor import extract_rich_from_pdf_text
     from backend.pdf_parser import InvalidPdfError, extract_pdf_text
     from backend.rag.rag_pipeline import RagPipeline
-    from backend.routes_rag_ai import get_ollama_provider, get_rag_pipeline
+    from backend.routes_rag_ai import get_generation_provider, get_rag_pipeline
     from backend.schemas import (
         ConceptCompleteResponse,
         ConceptGuideRelatedSchema,
@@ -45,6 +46,7 @@ try:
     from backend.seed.loader import load_demo_document, populate_document_with_seed
 except ImportError:
     from ai.generation_service import GenerationService
+    from ai.llm_client import LLMError
     from ai.output_schemas import ConceptExtractionOutput, QuestionGenerationOutput
     from config import PDF_MAX_BYTES, WEAK_THRESHOLD
     from db import Attempt, Concept, Document, Edge, Mastery, Question, ensure_mastery_rows, get_db, utc_now
@@ -58,7 +60,7 @@ except ImportError:
     from pdf_fallback_extractor import extract_rich_from_pdf_text
     from pdf_parser import InvalidPdfError, extract_pdf_text
     from rag.rag_pipeline import RagPipeline
-    from routes_rag_ai import get_ollama_provider, get_rag_pipeline
+    from routes_rag_ai import get_generation_provider, get_rag_pipeline
     from schemas import (
         ConceptCompleteResponse,
         ConceptGuideRelatedSchema,
@@ -100,7 +102,7 @@ def get_upload_rag_pipeline() -> RagPipeline:
 
 def get_upload_generation_service() -> GenerationService:
     """Return the GenerationService instance used by /upload (overridable in tests)."""
-    return GenerationService(provider=get_ollama_provider())
+    return GenerationService(provider=get_generation_provider())
 
 
 def _set_progress(document_id: int, step: str, progress: float) -> None:
@@ -327,7 +329,16 @@ async def _run_llm_pipeline(
     except Exception as exc:
         logger.warning("RAG indexing skipped/failed for document %s: %s", document_id, exc)
 
-    gen_service = get_upload_generation_service()
+    try:
+        gen_service = get_upload_generation_service()
+    except LLMError as exc:
+        if exc.code != "PROVIDER_NOT_CONFIGURED":
+            raise
+        logger.info(
+            "AI provider configuration is incomplete; using text-grounded fallback for doc %s.",
+            document_id,
+        )
+        return None
     if not gen_service.model_name:
         try:
             health = await gen_service.provider.health()

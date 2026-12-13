@@ -14,10 +14,13 @@ try:
         GenerationTimeout,
         InvalidModelOutput,
         LLMError,
+        LLMProvider,
         ModelNotPulled,
         OllamaUnavailable,
+        ProviderUnavailable,
     )
     from backend.ai.ollama_provider import OllamaProvider
+    from backend.ai.provider_factory import create_generation_provider
     from backend.config import PDF_MAX_BYTES, RAG_TOP_K
     from backend.rag.document_loader import DocumentLoadError
     from backend.rag.qa_service import RagQaService
@@ -28,10 +31,13 @@ except ImportError:
         GenerationTimeout,
         InvalidModelOutput,
         LLMError,
+        LLMProvider,
         ModelNotPulled,
         OllamaUnavailable,
+        ProviderUnavailable,
     )
     from ai.ollama_provider import OllamaProvider
+    from ai.provider_factory import create_generation_provider
     from config import PDF_MAX_BYTES, RAG_TOP_K
     from rag.document_loader import DocumentLoadError
     from rag.qa_service import RagQaService
@@ -55,6 +61,12 @@ def get_ollama_provider() -> OllamaProvider:
 
 
 @lru_cache(maxsize=1)
+def get_generation_provider() -> LLMProvider:
+    """Return the configured hosted-provider chain or local Ollama provider."""
+    return create_generation_provider()
+
+
+@lru_cache(maxsize=1)
 def get_rag_pipeline() -> RagPipeline:
     """Return cached RagPipeline instance."""
     return RagPipeline()
@@ -63,10 +75,9 @@ def get_rag_pipeline() -> RagPipeline:
 @lru_cache(maxsize=1)
 def get_qa_service() -> RagQaService:
     """Return cached RagQaService instance."""
-    provider = get_ollama_provider()
     return RagQaService(
         rag_pipeline=get_rag_pipeline(),
-        generation_service=GenerationService(provider=provider),
+        generation_service=GenerationService(provider=get_generation_provider()),
     )
 
 
@@ -76,7 +87,10 @@ def _raise_for_llm_error(exc: LLMError) -> None:
             status_code=504,
             detail={"code": exc.code, "message": exc.message},
         ) from exc
-    if isinstance(exc, (OllamaUnavailable, ModelNotPulled)):
+    if (
+        isinstance(exc, (OllamaUnavailable, ModelNotPulled, ProviderUnavailable))
+        or exc.code.startswith("PROVIDER_")
+    ):
         raise HTTPException(
             status_code=503,
             detail={"code": exc.code, "message": exc.message},
@@ -94,8 +108,17 @@ def _raise_for_llm_error(exc: LLMError) -> None:
 
 @router.get("/ai/health")
 async def ai_health() -> dict[str, Any]:
-    """Report Ollama server reachability and configured model availability."""
-    status = await get_ollama_provider().health()
+    """Report configured AI provider reachability and model availability."""
+    try:
+        status = await get_generation_provider().health()
+    except LLMError as exc:
+        return {
+            "server_reachable": False,
+            "model_available": False,
+            "model_name": "",
+            "available_models": [],
+            "detail": exc.message,
+        }
     return {
         "server_reachable": status.server_reachable,
         "model_available": status.model_available,

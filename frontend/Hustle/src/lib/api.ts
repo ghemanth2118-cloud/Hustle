@@ -34,7 +34,8 @@ import type {
   UploadResponse,
 } from './types';
 
-const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
+const configuredApiUrl = import.meta.env.VITE_API_URL;
+const API_BASE = (configuredApiUrl || 'http://localhost:8000').replace(/\/+$/, '');
 export const USE_MOCK = (import.meta.env.VITE_USE_MOCK ?? 'false') === 'true';
 
 export class ApiError extends Error {

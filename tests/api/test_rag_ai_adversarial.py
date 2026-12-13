@@ -18,7 +18,12 @@ from backend.main import create_app
 from backend.rag.qa_service import RagQaService
 from backend.rag.rag_pipeline import RagPipeline
 from backend.rag.vector_store import ChromaVectorStore, EmbeddingModelMismatchError
-from backend.routes_rag_ai import get_ollama_provider, get_qa_service, get_rag_pipeline
+from backend.routes_rag_ai import (
+    get_generation_provider,
+    get_ollama_provider,
+    get_qa_service,
+    get_rag_pipeline,
+)
 
 
 def _make_pdf(pages: list[str]) -> bytes:
@@ -47,22 +52,35 @@ def _build_isolated_client(tmp_path: Path, provider: OllamaProvider, model_name:
     import backend.routes_rag_ai as routes_mod
 
     routes_mod.get_ollama_provider.cache_clear()
+    routes_mod.get_generation_provider.cache_clear()
     routes_mod.get_rag_pipeline.cache_clear()
     routes_mod.get_qa_service.cache_clear()
 
-    orig_provider, orig_pipe, orig_qa = (
+    orig_provider, orig_generation_provider, orig_pipe, orig_qa = (
         routes_mod.get_ollama_provider,
+        routes_mod.get_generation_provider,
         routes_mod.get_rag_pipeline,
         routes_mod.get_qa_service,
     )
     routes_mod.get_ollama_provider = lambda: provider  # type: ignore[assignment]
+    routes_mod.get_generation_provider = lambda: provider  # type: ignore[assignment]
     routes_mod.get_rag_pipeline = lambda: pipeline  # type: ignore[assignment]
     routes_mod.get_qa_service = lambda: qa  # type: ignore[assignment]
-    return TestClient(app), routes_mod, (orig_provider, orig_pipe, orig_qa)
+    return TestClient(app), routes_mod, (
+        orig_provider,
+        orig_generation_provider,
+        orig_pipe,
+        orig_qa,
+    )
 
 
 def _restore_routes(routes_mod, originals) -> None:
-    routes_mod.get_ollama_provider, routes_mod.get_rag_pipeline, routes_mod.get_qa_service = originals
+    (
+        routes_mod.get_ollama_provider,
+        routes_mod.get_generation_provider,
+        routes_mod.get_rag_pipeline,
+        routes_mod.get_qa_service,
+    ) = originals
 
 
 def test_adversarial_1_prompt_injection_ignored_with_live_ollama(tmp_path: Path) -> None:

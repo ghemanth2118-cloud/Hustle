@@ -37,13 +37,19 @@ Hustle maps study PDFs into an interactive prerequisite knowledge graph, runs ad
 - `DATABASE_URL` — SQLite connection string (default `sqlite:///./hustle.db`)
 - `FRONTEND_ORIGIN` — Allowed frontend origin (default `http://localhost:5173`; CORS also allows `http://localhost:3000`)
 - `OLLAMA_BASE_URL` — Local Ollama URL (default `http://localhost:11434`)
-- `OLLAMA_MODEL` — Model name (e.g. `qwen2.5:1.5b`; if unset or unreachable, `/upload` falls back to seed data)
+- `OLLAMA_MODEL` — Optional local model name (e.g. `qwen2.5:1.5b`); hosted providers are preferred when configured
 - `RAG_EMBEDDING_MODEL`, `RAG_CHROMA_DIR`, `MIN_RELEVANCE_SCORE` — Local ChromaDB + ONNX embedding settings
-- `GEMINI_API_KEY`, `GEMINI_MODEL`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` — Optional cloud LLM keys (backend only, never exposed to frontend)
+- `GEMINI_API_KEY` + `GEMINI_MODEL`, `OPENROUTER_API_KEY` + `OPENROUTER_MODEL` — Optional hosted providers, tried in that order; keys stay backend-only and must never be exposed to the frontend
 
 ### Frontend (`frontend/Hustle/.env`)
 - `VITE_USE_MOCK=false` — Uses the real FastAPI backend by default (set `true` for offline mock mode)
 - `VITE_API_URL=http://localhost:8000` — Backend base URL
+
+## Deployment
+
+- **Render:** Create the backend from `render.yaml`. The blueprint uses a paid service plan and persistent disk for SQLite and Chroma data. Add `FRONTEND_ORIGIN`, and configure `GEMINI_API_KEY` / `GEMINI_MODEL` and optionally `OPENROUTER_API_KEY` / `OPENROUTER_MODEL` in Render's private environment settings. Gemini is tried first, then OpenRouter. Never put provider keys in frontend `VITE_` variables.
+- **Vercel:** Set the project root to `frontend/Hustle`, build command to `npm run build`, and output directory to `dist`. Set `VITE_API_URL` to the Render service URL and `VITE_USE_MOCK=false`. Production builds fail if `VITE_API_URL` is missing instead of targeting a visitor's localhost.
+- After Vercel assigns the production domain, set Render's `FRONTEND_ORIGIN` to that exact origin and redeploy the backend.
 
 ## Run Locally
 

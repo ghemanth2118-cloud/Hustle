@@ -22,6 +22,13 @@ class OllamaUnavailable(LLMError):
         super().__init__(message, code="OLLAMA_UNAVAILABLE")
 
 
+class ProviderUnavailable(LLMError):
+    """Raised when a configured hosted LLM provider cannot be reached."""
+
+    def __init__(self, message: str = "Configured AI provider is unavailable.") -> None:
+        super().__init__(message, code="PROVIDER_UNAVAILABLE")
+
+
 class ModelNotPulled(LLMError):
     """Raised when the configured model is missing or not pulled in Ollama."""
 
